@@ -160,6 +160,18 @@ class Contact extends Model {
                     if ($request->name) {
                         $query->where('name', 'like', "%$request->name%");
                     }
+                    if ($request->keyword) {
+                        $term = '%' . $request->keyword . '%';
+                        $query->where(function ($query) use ($term) {
+                            $query->where('job_position', 'like', $term)
+                                ->orWhere('profession', 'like', $term)
+                                ->orWhere('area_of_knowledge_1', 'like', $term)
+                                ->orWhere('area_of_knowledge_2', 'like', $term)
+                                ->orWhere('area_of_knowledge_3', 'like', $term)
+                                ->orWhere('area_of_knowledge_4', 'like', $term)
+                                ->orWhere('area_of_knowledge_5', 'like', $term);
+                        });
+                    }
                     if ($request->company_id) {
                         $query->whereHas('companies', function ($query) use ($request) {
                             $query->where('company_id', $request->company_id);

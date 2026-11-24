@@ -14,6 +14,7 @@
     <x-table.filter :action="route('contact.index')" :reset-url="route('contact.index')" :filters-active="$filtersActive"
         :total-filtered="$total" :total-total="$totalTotal">
         <x-filter.input name="name" placeholder="nome ou sobrenome" />
+        <x-filter.input name="keyword" placeholder="palavra-chave (cargo, profissão, área)" />
         <x-filter.select name="type" :options="$types" placeholder="Todos os tipos" />
         <x-filter.select name="company_id" :options="$companies" placeholder="Todas as organizações" />
         <x-filter.select name="lead_source" :options="$leadSources" placeholder="Todas as origens" />
