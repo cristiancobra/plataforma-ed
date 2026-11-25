@@ -36,6 +36,7 @@
         ['label' => 'CATEGORIA', 'value' => $collection->collectionType->category ?? null],
         ['label' => 'ACERVO', 'value' => $collection->collectionsGroup->name ?? null],
         ['label' => 'PROJETO', 'value' => $collection->project->name ?? null],
+        ['label' => 'META', 'value' => $collection->goal->name ?? null],
         ['label' => 'RESPONSÁVEL', 'value' => $collection->contact ? $link(route('contact.show', $collection->contact), $collection->contact->name) : null],
         ['label' => 'REGISTRADO POR', 'value' => isset($collection->user->contact->name) ? $link(route('user.show', ['user' => $collection->user_id]), $collection->user->contact->name) : 'foi excluído'],
         ['label' => 'MARCA', 'value' => $collection->brand],

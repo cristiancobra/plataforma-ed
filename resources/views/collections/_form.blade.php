@@ -98,6 +98,14 @@
             @enderror
         </div>
         <div class="col-md-4">
+            <x-form.label>META:</x-form.label>
+            <x-form.select name="goal_id" :options="$goalsSelectOptions"
+                :selected="old('goal_id', $collection->goal_id)" placeholder="Não possui" class="fields" />
+            @error('goal_id')
+                <span class='text-danger'>{{ $message }}</span>
+            @enderror
+        </div>
+        <div class="col-md-4">
             <x-form.label>RESPONSÁVEL (CONTATO):</x-form.label>
             <x-form.select name="contact_id" :options="$contactsSelectOptions"
                 :selected="old('contact_id', $collection->contact_id)" placeholder="Não possui" class="fields" />

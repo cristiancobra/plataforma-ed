@@ -41,11 +41,23 @@ class Goal extends Model {
 //        return $this->hasMany(Opportunity, 'goal_id', 'id');
 //    }
     
+    public function collections() {
+        return $this->hasMany(Collection::class, 'goal_id', 'id');
+    }
+
     public function tasks() {
         return $this->hasMany(Task::class, 'stage_id', 'id');
     }
 
 // MÉTODOS PÚBLICOS
+
+    public static function goalsSelectOptions() {
+        return self::where('account_id', auth()->user()->account_id)
+            ->where('trash', 0)
+            ->orderBy('name', 'asc')
+            ->pluck('name', 'id')
+            ->toArray();
+    }
 
 
     public static function filterGoals(Request $request) {

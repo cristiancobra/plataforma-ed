@@ -16,6 +16,7 @@ class Collection extends Model
         'user_id',
         'contact_id',
         'project_id',
+        'goal_id',
         'collections_group_id',
         'name',
         'type_id',
@@ -113,6 +114,11 @@ class Collection extends Model
     public function project()
     {
         return $this->belongsTo(Project::class, 'project_id', 'id');
+    }
+
+    public function goal()
+    {
+        return $this->belongsTo(Goal::class, 'goal_id', 'id');
     }
 
     public function loanItems()

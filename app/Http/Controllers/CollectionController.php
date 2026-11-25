@@ -8,6 +8,7 @@ use App\Models\CollectionLocation;
 use App\Models\Contact;
 use App\Models\User;
 use App\Models\CollectionType;
+use App\Models\Goal;
 use App\Models\Project;
 use Illuminate\Http\Request;
 use App\Http\Requests\StoreCollectionRequest;
@@ -69,7 +70,10 @@ class CollectionController extends Controller
         }
         if ($request->filled('project_id')) {
             $query->where('project_id', $request->project_id);
-        }  
+        }
+        if ($request->filled('goal_id')) {
+            $query->where('goal_id', $request->goal_id);
+        }
         if ($request->filled('location')) {
             $query->whereHas('currentLocation', function ($q) use ($request) {
                 $q->where('location', 'like', '%' . $request->location . '%');
@@ -94,6 +98,7 @@ class CollectionController extends Controller
         $userSelectOptions = User::userSelectOptions();
         $contactsSelectOptions = Contact::contactsSelectOptions();
         $projectsSelectOptions = Project::projectsSelectOptions();
+        $goalsSelectOptions = Goal::goalsSelectOptions();
         $trashStatus = $request->trash;
 
         return view('collections.indexCollections', compact(
@@ -104,6 +109,7 @@ class CollectionController extends Controller
             'userSelectOptions',
             'contactsSelectOptions',
             'projectsSelectOptions',
+            'goalsSelectOptions',
             'trashStatus',
             'totalTotal',
             'totalFiltered',
@@ -127,6 +133,7 @@ class CollectionController extends Controller
         $contactsSelectOptions = Contact::contactsSelectOptions();
         $collectionsGroupSelectOptions = CollectionsGroup::collectionsGroupSelectOptions();
         $projectsSelectOptions = Project::projectsSelectOptions();
+        $goalsSelectOptions = Goal::goalsSelectOptions();
         $customFields = CollectionField::ofCurrentAccount()->active()->usedInForms()->with('types')->orderByDesc('is_global')->ordered()->get();
 
         return view('collections.createCollection', compact(
@@ -136,6 +143,7 @@ class CollectionController extends Controller
             'contactsSelectOptions',
             'collectionsGroupSelectOptions',
             'projectsSelectOptions',
+            'goalsSelectOptions',
         ));
     }
 
@@ -212,6 +220,7 @@ class CollectionController extends Controller
         $contactsSelectOptions = Contact::contactsSelectOptions();
         $collectionsGroupSelectOptions = CollectionsGroup::collectionsGroupSelectOptions();
         $projectsSelectOptions = Project::projectsSelectOptions();
+        $goalsSelectOptions = Goal::goalsSelectOptions();
         $customFields = CollectionField::ofCurrentAccount()->active()->usedInForms()->with('types')->orderByDesc('is_global')->ordered()->get();
 
         return view('collections.editCollection', compact(
@@ -224,6 +233,7 @@ class CollectionController extends Controller
             'contactsSelectOptions',
             'collectionsGroupSelectOptions',
             'projectsSelectOptions',
+            'goalsSelectOptions',
         ));
     }
 
