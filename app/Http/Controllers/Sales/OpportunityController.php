@@ -259,7 +259,7 @@ class OpportunityController extends Controller {
         foreach ($tasks as $task) {
             if ($task->status == 'fazer' AND $task->journeys()->exists()) {
                 $task->status = 'fazendo';
-            } elseif ($task->status == 'fazer' AND $task->date_due <= date('Y-m-d')) {
+            } elseif ($task->status == 'fazer' AND dateOnly($task->date_due) < date('Y-m-d')) {
                 $task->status = 'atrasada';
             }
         }
@@ -299,7 +299,7 @@ class OpportunityController extends Controller {
             if ($task->status == 'fazer' AND $task->journeys()->exists()) {
                 $task->status = 'fazendo';
             }
-            if ($task->status == 'fazer' AND $task->date_due <= date('Y-m-d')) {
+            if ($task->status == 'fazer' AND dateOnly($task->date_due) < date('Y-m-d')) {
                 $task->status = 'atrasada';
             }
         }
@@ -533,7 +533,7 @@ class OpportunityController extends Controller {
         foreach ($tasksOperational as $task) {
             if ($task->status == 'fazer' AND $task->journeys()->exists()) {
                 $task->status = 'fazendo';
-            } elseif ($task->status == 'fazer' AND $task->date_due <= date('Y-m-d')) {
+            } elseif ($task->status == 'fazer' AND dateOnly($task->date_due) < date('Y-m-d')) {
                 $task->status = 'atrasada';
             }
         }

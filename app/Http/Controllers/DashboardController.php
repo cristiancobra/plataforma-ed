@@ -141,7 +141,7 @@ class DashboardController extends Controller {
 
                 $projectsCount = $projects->count();
                 
-                $delayedProjectsCount = $projects->where('date_due', '<=', date('Y-m-d'))
+                $delayedProjectsCount = $projects->filter(fn ($project) => dateOnly($project->date_due) < date('Y-m-d'))
                         ->count();
                 
         return view('dashboards/operational', compact(

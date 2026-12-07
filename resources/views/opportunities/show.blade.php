@@ -323,7 +323,7 @@
             <div class="col-1 text-center">
                 @if ($task->status == 'fazer' && $task->journeys()->exists())
                     <x-table.status value="fazendo" />
-                @elseif ($task->status == 'fazer' && $task->date_due <= date('Y-m-d'))
+                @elseif ($task->status == 'fazer' && dateOnly($task->date_due) < date('Y-m-d'))
                     <x-table.status value="atrasada" />
                 @else
                     <x-table.status :value="$task->status" />
@@ -462,9 +462,9 @@
             <div class="col-3 fw-bold small">{{ $task->name }}</div>
             <div class="col-4 small">{!! html_entity_decode($task->description) !!}</div>
             <div class="col-1 small">
-                @if ($task->date_due == date('Y-m-d'))
+                @if (dateOnly($task->date_due) == date('Y-m-d'))
                     hoje
-                @elseif ($task->date_due < date('Y-m-d'))
+                @elseif (dateOnly($task->date_due) < date('Y-m-d'))
                     <span class="text-danger">{{ dateBr($task->date_due) }}</span>
                 @else
                     {{ dateBr($task->date_due) }}

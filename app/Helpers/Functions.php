@@ -1039,6 +1039,14 @@ if (!function_exists('timeBr')) {
         return date('H:i', strtotime($date));
     }
 }
+// devolve só o dia (Y-m-d) de uma data ou data e hora, para comparar com date('Y-m-d') sem a hora atrapalhar
+if (!function_exists('dateOnly')) {
+
+    function dateOnly($date)
+    {
+        return $date ? date('Y-m-d', strtotime($date)) : '';
+    }
+}
 // converte data para o formato brasileiro
 if (!function_exists('phoneBr')) {
 
@@ -1834,9 +1842,9 @@ if (!function_exists('formatDateDue')) {
     function formatDateDue($model)
     {
         echo "<div class='tb col-1'>";
-        if ($model->date_due == date('Y-m-d')) {
+        if (dateOnly($model->date_due) == date('Y-m-d')) {
             echo "<p>hoje";
-        } elseif ($model->date_due <= date('Y-m-d')) {
+        } elseif (dateOnly($model->date_due) < date('Y-m-d')) {
             echo "<p style='color: red'>" . dateBr($model->date_due);
         } else {
             echo "<p>" . dateBr($model->date_due);
