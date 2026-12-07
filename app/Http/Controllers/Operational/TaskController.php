@@ -485,68 +485,46 @@ class TaskController extends Controller {
         ));
     }
 
-    // chama o método que completa a tarefa e direciona para a view show
-    public function monthlyCalendar() {
-        $startMonth = new DateTime(date('Y-m-01'));
-        $startDay = $startMonth->format('l');
+    // agenda mensal: as tarefas de um usuário da conta (padrão: o próprio) com prazo no mês, em grade de semanas
+    public function monthlyCalendar(Request $request) {
+        $month = preg_match('/^\d{4}-\d{2}$/', (string) $request->mes)
+            ? \Carbon\Carbon::createFromFormat('Y-m-d', $request->mes . '-01')->startOfDay()
+            : now()->startOfMonth();
 
-        $month = date('m');
-        $monthName = returnMonth($month);
-        $totalDays = date('t');
-        $counter = 1;
-        $day = 1;
+        $users = User::myUsers();
+        $userId = $users->contains('id', $request->user_id) ? (int) $request->user_id : auth()->user()->id;
+        $showDone = $request->boolean('concluidas');
 
-        switch ($startDay) {
-            case 'Monday':
-                $nullDays = 0;
-                break;
-            case 'Tuesday':
-                $nullDays = 1;
-                break;
-            case 'Wednesday':
-                $nullDays = 2;
-                break;
-            case 'Thursday':
-                $nullDays = 3;
-                break;
-            case 'Friday':
-                $nullDays = 4;
-                break;
-            case 'Saturday':
-                $nullDays = 5;
-                break;
-            case 'Sunday':
-                $nullDays = 6;
-                break;
+        // a grade começa na segunda antes do dia 1 e termina no domingo depois do último dia
+        $gridStart = $month->copy()->startOfWeek(\Carbon\Carbon::MONDAY);
+        $gridEnd = $month->copy()->endOfMonth()->endOfWeek(\Carbon\Carbon::SUNDAY);
+
+        $tasks = Task::where('account_id', auth()->user()->account_id)
+                ->where('user_id', $userId)
+                ->whereBetween('date_due', [$gridStart->format('Y-m-d 00:00:00'), $gridEnd->format('Y-m-d 23:59:59')])
+                ->whereIn('status', $showDone ? ['fazer', 'aguardar', 'feito'] : ['fazer', 'aguardar'])
+                ->where('trash', '!=', 1)
+                ->with('journeys')
+                ->orderBy('date_due')
+                ->get()
+                ->groupBy(fn ($task) => dateOnly($task->date_due));
+
+        $weeks = [];
+        for ($day = $gridStart->copy(); $day <= $gridEnd; $day->addDay()) {
+            $weeks[intdiv((int) $gridStart->diffInDays($day), 7)][] = $day->copy();
         }
 
-        $month = returnMonth(date('m'));
-        $monthStart = date('Y-m-01');
-        $monthEnd = date('Y-m-t');
-
-        $myTasks = Task::where('user_id', auth()->user()->id)
-//->where('date_due', '<', date('Y-m-d'))
-                ->whereBetween('date_due', [$monthStart, $monthEnd])
-                ->where('status', 'fazer')
-                ->where('trash', '!=', 1)
-                ->get();
-
-//        $teamTasksPending = $teamTasks->where('status', 'fazer');
-//        $teamTasksPendingCount = $teamTasksPending->count();
-//        
-//        $myTasks = $teamTasks->where('user_id', auth()->user()->id);
-//        $myTasksCount = $myTasks->count();
-
-        return view('tasks.monthly_calendar', compact(
-                        'startMonth',
-                        'startDay',
-                        'monthName',
-                        'totalDays',
-                        'counter',
-                        'day',
-                        'nullDays',
-                        'myTasks',
-        ));
+        return view('tasks.monthly_calendar', [
+            'month' => $month,
+            'monthName' => returnMonth($month->month),
+            'previousMonth' => $month->copy()->subMonth()->format('Y-m'),
+            'nextMonth' => $month->copy()->addMonth()->format('Y-m'),
+            'weeks' => $weeks,
+            'tasks' => $tasks,
+            'users' => $users,
+            'userId' => $userId,
+            'showDone' => $showDone,
+        ]);
     }
 
     /**

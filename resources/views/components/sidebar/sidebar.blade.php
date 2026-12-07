@@ -16,6 +16,7 @@
 
         <x-sidebar.item icon="fas fa-cog" title="OPERACIONAL" :principal-color="$principalColor" :submenu="[
             ['icon' => 'fas fa-tasks', 'label' => 'TAREFAS', 'route' => route('task.index')],
+            ['icon' => 'fas fa-calendar-alt', 'label' => 'AGENDA', 'route' => route('task.calendar')],
             ['icon' => 'fas fa-clock', 'label' => 'JORNADAS', 'route' => route('journey.index')],
             ['icon' => 'fas fa-bullseye', 'label' => 'METAS', 'route' => route('goal.index')],
             ['icon' => 'fas fa-folder', 'label' => 'PROJETOS', 'route' => route('project.index')],
