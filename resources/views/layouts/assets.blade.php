@@ -6,7 +6,10 @@
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
 <meta name="apple-mobile-web-app-title" content="SciBlock">
 <link rel="apple-touch-icon" href="/pwa/apple-touch-icon.png">
-<link rel="icon" type="image/png" sizes="192x192" href="/pwa/icon-192.png">
+{{-- favicon da aba (o ?v= força o navegador a trocar o favicon antigo que ficou em cache) --}}
+<link rel="icon" href="/favicon.ico?v=2" sizes="48x48">
+<link rel="icon" type="image/png" sizes="32x32" href="/pwa/favicon-32.png?v=2">
+<link rel="icon" type="image/png" sizes="16x16" href="/pwa/favicon-16.png?v=2">
 <script>
     if ('serviceWorker' in navigator) {
         window.addEventListener('load', function() {

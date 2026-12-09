@@ -19,6 +19,8 @@
 
     <!-- Styles -->
     <link href='{{ asset('css/style.css') }}' rel='stylesheet'>
+    <link rel="icon" href="/favicon.ico?v=2" sizes="48x48">
+    <link rel="icon" type="image/png" sizes="32x32" href="/pwa/favicon-32.png?v=2">
 </head>
 
 <body>
