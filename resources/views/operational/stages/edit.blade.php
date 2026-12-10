@@ -14,92 +14,40 @@
 @endsection
 
 @section('main')
-    @if (Session::has('failed'))
-        <div class="alert alert-danger">
-            {{ Session::get('failed') }}
-            @php
-                Session::forget('failed');
-            @endphp
-        </div>
-    @endif
-    <div>
-        <form action=" {{ route('stage.update', ['stage' => $stage->id]) }} " method="post">
-            @csrf
-            @method('put')
-            @if ($stage->department == 'desenvolvimento')
-                <input type="hidden" name="department" value="{{ $stage->department }}">
-            @endif
-            <label class="labels" for="">NOME:</label>
-            <input type="text" name="name" style="width: 700px" value="{{ $stage->name }}">
-            @if ($errors->has('name'))
-                <span class="text-danger">{{ $errors->first('name') }}</span>
-            @endif
-            <br>
-            <label class="labels" for="">RESPONSÁVEL: </label>
-            <select name="user_id">
-                <option class="fields" value="{{ $stage->user_id }}">
-                    {{ $stage->user->contact->name }}
-                </option>
-                @foreach ($users as $user)
-                    <option class="fields" value="{{ $user->id }}">
-                        {{ $user->contact->name }}
-                    </option>
-                @endforeach
-            </select>
-            <br>
-            <label class="labels" for="">
-                DATA DE CRIAÇÃO:
-            </label>
-            <input type="date" name="start" size="20" value="{{ date('Y-m-d', strtotime($stage->start)) }}">
-            <br>
-            <label class="labels" for="">
-                PRAZO FINAL:
-            </label>
-            <input type="date" name="end" size="20" value="{{ date('Y-m-d', strtotime($stage->end)) }}">
-            @if ($errors->has('end'))
-                <span class="text-danger">{{ $errors->first('end') }}</span>
-            @endif
-            <br>
-            <br>
-            <label class="labels" for="">
-                DESCRIÇÃO:
-            </label>
-            <textarea id="description" name="description" rows="20" cols="90">
-		{{ $stage->description }}
-        </textarea>
-            <!------------------------------------------- SCRIPT CKEDITOR---------------------- -->
-            <script>
-                Jodit.make('textarea[name=\"description\"]', { language: 'pt_BR' });
-            </script>
-            <br>
-            <br>
+    @php
+        $date = fn ($value) => $value && strtotime($value) > 0 ? date('Y-m-d', strtotime($value)) : null;
+    @endphp
+    <form id="stage-form" action="{{ route('stage.update', ['stage' => $stage->id]) }}" method="post">
+        @csrf
+        @method('put')
+        @if ($stage->department == 'desenvolvimento')
+            <input type="hidden" name="department" value="{{ $stage->department }}">
+        @endif
 
-            <label class="labels" for="">DATA DE CONCLUSÃO:</label>
-            @if ($stage->date_conclusion)
-                <input type="date" name="date_conclusion" size="20"
-                    value="{{ date('Y-m-d', strtotime($stage->date_conclusion)) }}">
-            @else
-                <input type="date" name="date_conclusion" size="20">
-            @endif
+        <x-form.section title="IDENTIFICAÇÃO" icon="fas fa-money-bill">
+            <div class="row">
+                <x-form.input name="name" label="NOME:" :value="$stage->name" col="md-8" />
+                <x-form.select name="user_id" label="RESPONSÁVEL:" :options="$users" labelField="contact.name"
+                    :selected="$stage->user_id" :placeholder="false" col="md-4" />
+            </div>
+        </x-form.section>
 
-            <br>
-            <br>
-            <label class="labels" for="">SITUAÇÃO:</label>
-            {{ createSimpleSelect('status', 'fields', $status, $stage->status) }}
-            <br>
-            <br>
-            <div style="text-align: right">
-                <input class="btn btn-secondary" style="float:right;text-align: right;margin-left: 5px" type="submit"
-                    value="SALVAR">
-        </form>
+        <x-form.section title="PRAZOS E SITUAÇÃO" icon="fas fa-calendar-alt">
+            <div class="row">
+                <x-form.input type="date" name="start" label="DATA DE CRIAÇÃO:" :value="$date($stage->start)" col="md-3" />
+                <x-form.input type="date" name="end" label="PRAZO FINAL:" :value="$date($stage->end)" col="md-3" />
+                <x-form.input type="date" name="date_conclusion" label="DATA DE CONCLUSÃO:"
+                    :value="$date($stage->date_conclusion)" col="md-3" />
+                <x-form.select name="status" label="SITUAÇÃO:" :options="$status" :selected="$stage->status"
+                    :placeholder="false" col="md-3" />
+            </div>
+        </x-form.section>
+
+        <x-form.section title="DESCRIÇÃO" icon="fas fa-align-left">
+            <x-form.textarea name="description" :value="$stage->description" rows="8" editor />
+        </x-form.section>
+    </form>
+    <x-form.actions formId="stage-form" :cancelHref="route('stage.index')">
         <x-buttons.delete :action="route('stage.destroy', ['stage' => $stage->id])" />
-        <a class="btn btn-secondary" href=" {{ route('stage.index') }} "
-            style="text-decoration: none;color: white;display: inline-block">
-            <i class='fas fa-arrow-alt-circle-left'></i><i class="fas fa-arrow-left"></i>
-        </a>
-    </div>
-    <br>
-    </div>
-    <br>
-    <br>
+    </x-form.actions>
 @endsection

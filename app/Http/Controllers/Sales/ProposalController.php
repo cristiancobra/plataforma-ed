@@ -921,7 +921,7 @@ class ProposalController extends Controller {
         if (isset($request->year)) {
             $year = $request->year;
         } else {
-            $year = date('y');
+            $year = date('Y');
         }
 
 //   RECEITAS
@@ -989,7 +989,7 @@ class ProposalController extends Controller {
         if (isset($request->year)) {
             $year = $request->year;
         } else {
-            $year = date('y');
+            $year = date('Y');
         }
 
 //   RECEITAS

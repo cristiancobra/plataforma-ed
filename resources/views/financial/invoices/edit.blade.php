@@ -1,278 +1,150 @@
-@extends('layouts/edit')
+@extends('layouts/master')
 
 @section('title', 'FATURAS')
-
 
 @push('scripts')
     <script src='{{ url(mix('js/scripts.js')) }}'></script>
 @endpush
 
-
 @section('image-top')
     <i class="fas fa-file-invoice-dollar"></i>
 @endsection
 
+@section('buttons')
+    <x-buttons.list model="invoice" :principalColor="$principalColor" />
+@endsection
 
-@section('form_start')
-    <form action=' {{ route('invoice.update', ['invoice' => $invoice]) }} ' method='post'>
+@php
+    $proposal = $invoice->proposal;
+    $date = fn ($value) => $value && strtotime($value) > 0 ? date('Y-m-d', strtotime($value)) : null;
+    $total = $invoice->totalPrice >= 0 ? $invoice->totalPrice : $invoice->totalPrice * -1;
+@endphp
+
+@section('main')
+    <form action="{{ route('invoice.update', ['invoice' => $invoice]) }}" method="post">
         @csrf
         @method('put')
-    @endsection
 
-
-    @section('buttons')
-        <x-buttons.cancel />
-        <x-buttons.save :principalColor="$principalColor" />
-    @endsection
-
-    @section('header_buttons')
-        <x-buttons.list model="invoice" :principalColor="$principalColor" />
-    @endsection
-
-
-    @section('name')
-        NOME:
-        <input type='text' name='name' size='60' style='margin-left: 10px' value='{{ $invoice->proposal->name }}'>
-    @endsection
-
-
-    @section('priority')
-        IDENTIFICADOR:
-        <input type='number' name='identifier' style='width: 80px;text-align: right' value='{{ $invoice->identifier }}'>
-    @endsection
-
-
-    @section('status')
-        SITUAÇÃO:
-        {{ createSimpleSelect('status', 'fields', $status, $invoice->proposal->status) }}
-    @endsection
-
-
-    @section('fieldsId')
-        <div class='col-lg-2 col-xs-6' style='text-align: center'>
-            <div class='show-label'>
-                PROPOSTA
+        <x-form.section title="IDENTIFICAÇÃO" icon="fas fa-file-invoice-dollar">
+            <div class="row">
+                <x-form.input name="name" label="NOME:" :value="$proposal?->name" col="md-6" />
+                <x-form.input type="number" name="identifier" label="IDENTIFICADOR:" :value="$invoice->identifier" col="md-3" />
+                <x-form.select name="status" label="SITUAÇÃO:" :options="$status" :selected="$proposal?->status"
+                    :placeholder="false" col="md-3" />
             </div>
-            <div class='show-label'>
-                ORGANIZAÇÃO
-            </div>
-            <div class='show-label'>
-                CONTATO
-            </div>
-            @if ($invoice->proposal->opportunity)
-                <div class='show-label'>
-                    OPORTUNIDADE
+            <div class="row">
+                <div class="col-12 col-md-6 mb-3">
+                    <x-form.label>PROPOSTA:</x-form.label>
+                    <div class="form-control-plaintext">
+                        @if ($proposal)
+                            <a href="{{ route('proposal.show', ['proposal' => $proposal]) }}">{{ $proposal->name }}</a>
+                        @else
+                            Não possui
+                        @endif
+                    </div>
                 </div>
-            @endif
-        </div>
-        <div class='col-lg-4 col-xs-6' style='text-align: center'>
-            <a href='{{ route('proposal.show', ['proposal' => $invoice->proposal]) }}'>
-                <div class='show-field-end'>
-                    {{ $invoice->proposal->name }}
+                <div class="col-12 col-md-6 mb-3">
+                    <x-form.label>ORGANIZAÇÃO:</x-form.label>
+                    <div class="form-control-plaintext">{{ $proposal?->company?->name ?? 'Não possui' }}</div>
                 </div>
-            </a>
-            <div class='show-field-end'>
-                @if ($invoice->proposal->company)
-                    {{ $invoice->proposal->company->name }}
+                <div class="col-12 col-md-6 mb-3">
+                    <x-form.label>CONTATO:</x-form.label>
+                    <div class="form-control-plaintext">{{ $proposal?->contact?->name ?? 'Não possui' }}</div>
+                </div>
+                @if ($proposal?->opportunity)
+                    <div class="col-12 col-md-6 mb-3">
+                        <x-form.label>OPORTUNIDADE:</x-form.label>
+                        <input type="hidden" name="opportunity_id" value="{{ $proposal->opportunity_id }}">
+                        <div class="form-control-plaintext">{{ $proposal->opportunity->name }}</div>
+                    </div>
+                @endif
+                <div class="col-12 col-md-6 mb-3">
+                    <x-form.label>VENDEDOR:</x-form.label>
+                    <div class="form-control-plaintext">{{ $proposal?->user?->contact?->name ?? 'Não possui' }}</div>
+                </div>
+                <div class="col-12 col-md-6 mb-3">
+                    <x-form.label>PARCELAMENTO:</x-form.label>
+                    <div class="form-control-plaintext">{{ $proposal?->installment }}</div>
+                </div>
+                @if ($proposal && !empty($proposal->contract_id))
+                    <div class="col-12 col-md-6 mb-3">
+                        <x-form.label for="contract_id">CONTRATO:</x-form.label>
+                        <select name="contract_id" id="contract_id" class="form-select">
+                            <option value="{{ $proposal->contract_id }}">{{ $proposal->contract_id }}</option>
+                            @foreach ($contracts as $contract)
+                                <option value="{{ $contract->id }}">{{ $contract->id }} - {{ $contract->name }}</option>
+                            @endforeach
+                        </select>
+                    </div>
                 @else
-                    Nao possui
+                    <div class="col-12 col-md-6 mb-3">
+                        <x-form.label>CONTRATO:</x-form.label>
+                        <div class="form-control-plaintext">Sem contrato</div>
+                    </div>
                 @endif
             </div>
-            <div class='show-field-end'>
-                @if ($invoice->proposal->contact)
-                    {{ $invoice->proposal->contact->name }}
-                @else
-                    Nao possui
-                @endif
+        </x-form.section>
+
+        <x-form.section title="DATAS" icon="fas fa-calendar-alt">
+            <div class="row">
+                <x-form.input type="date" name="date_creation" label="CRIAÇÃO:" :value="$date($invoice->date_creation)" col="md-6" />
+                <x-form.input type="date" name="pay_day" label="VENCIMENTO:" :value="$date($invoice->pay_day)" col="md-6" />
             </div>
-            @if (isset($invoice->proposal->opportunity))
-                <div class='show-field-end'>
-                    <input type='hidden' name='opportunity_id' value='{{ $invoice->proposal->opportunity_id }}'>
-                    <span class='fields'>{{ $invoice->proposal->opportunity->name }}</span>
-                </div>
-            @endif
-        </div>
-        <div class='col-lg-2 col-xs-6' style='text-align: center'>
-            <div class='show-label'>
-                VENDEDOR
-            </div>
-            <div class='show-label'>
-                CONTRATO
-            </div>
-            <div class='show-label'>
-                PARCELAMENTO
-            </div>
-        </div>
-        <div class='col-lg-4 col-xs-6' style='text-align: center'>
-            <div class='show-field-end'>
-                {{ $invoice->proposal->user->contact->name }}
-            </div>
-            <div class='show-field-end'>
-                @if (!isset($invoice->proposal->contract_id) or $invoice->proposal->contract_id == 0)
-                    Sem contrato
-                @else
-                    <select name='contract_id'>
-                        <option class='fields' value='{{ $invoice->proposal->contract_id }}'>
-                            {{ $invoice->proposal->contract_id }}
-                        </option>
-                        @foreach ($contracts as $contract)
-                            <option class='fields' value='{{ $contract->id }}'>
-                                {{ $contract->id }} - {{ $contract->name }}
-                            </option>
+        </x-form.section>
+
+        <x-form.section title="DESCRIÇÃO" icon="fas fa-align-left">
+            <x-form.textarea name="description" :value="$proposal?->description" rows="10" editor />
+        </x-form.section>
+
+        <x-form.section title="PRODUTOS ATUAIS" icon="fas fa-box-open">
+            <div class="table-responsive">
+                <table class="table table-sm align-middle">
+                    <thead>
+                        <tr>
+                            <th>FOTO</th>
+                            <th class="text-end">QTDE</th>
+                            <th>NOME</th>
+                            <th class="text-end">PONTOS</th>
+                            <th class="text-end">IMPOSTO</th>
+                            <th class="text-end">UNITÁRIO</th>
+                            <th class="text-end">PREÇO</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        @foreach ($productProposals as $productProposal)
+                            @php $product = $productProposal->product; @endphp
+                            <tr>
+                                <td>
+                                    <input type="hidden" name="product_margin[]"
+                                        value="{{ (-$product->price * $product->tax_rate) / 100 - $product->cost1 - $product->cost2 - $product->cost3 + $product->price }}">
+                                    <input type="hidden" name="product_work_hours[]" value="{{ $product->work_hours }}">
+                                    <input type="hidden" name="product_points[]" value="{{ $product->points }}">
+                                    <input type="hidden" name="product_cost[]" value="{{ $product->cost1 + $product->cost2 + $product->cost3 }}">
+                                    <input type="hidden" name="product_tax_rate[]" value="{{ ($product->price * $product->tax_rate) / 100 }}">
+                                    <img src="{{ $product->image_url }}" alt="" class="rounded"
+                                        style="width: 50px; height: 50px; object-fit: cover;">
+                                </td>
+                                <td class="text-end">{{ number_format($productProposal->amount) }}</td>
+                                <td>{{ $product->name }}</td>
+                                <td class="text-end">{{ number_format($product->points) }}</td>
+                                <td class="text-end">{{ number_format(($product->price * $product->tax_rate) / 100, 2, ',', '.') }}</td>
+                                <td class="text-end">{{ formatCurrency($product->price) }}</td>
+                                <td class="text-end">{{ formatCurrency($productProposal->subtotalPrice) }}</td>
+                            </tr>
                         @endforeach
-                    </select>
-                @endif
+                    </tbody>
+                </table>
             </div>
-            <div class='show-field-end'>
-                {{ $invoice->proposal->installment }}
+            <div class="row justify-content-end">
+                <div class="col-12 col-md-4 mb-3">
+                    <x-form.label>DESCONTO:</x-form.label>
+                    <div class="form-control-plaintext text-end fw-bold">{{ formatCurrencyReal($proposal?->discount ?? 0) }}</div>
+                </div>
+                <x-form.input name="totalPrice" label="TOTAL (R$):" currency :value="formatCurrency($total)"
+                    maxlength="11" col="md-4" />
             </div>
-        </div>
-    @endsection
+        </x-form.section>
 
-
-
-
-
-    @section('date_start')
-        <div class='circle-date-start'>
-            <input type='date' name='date_creation' size='20' value='{{ $invoice->date_creation }}'>
-            @if ($errors->has('date_creation'))
-                <span class='text-danger'>{{ $errors->first('date_creation') }}</span>
-            @endif
-        </div>
-        <p class='labels' style='text-align: center'>
-            CRIAÇÃO
-        </p>
-    @endsection
-
-
-    @section('date_due')
-        <div class='circle-date-due'>
-            <input type='date' name='pay_day' size='20' value='{{ $invoice->pay_day }}'>
-            @if ($errors->has('pay_day'))
-                <span class='text-danger'>{{ $errors->first('pay_day') }}</span>
-            @endif
-        </div>
-        <p class='labels' style='text-align: center'>
-            VENCIMENTO
-        </p>
-    @endsection
-
-
-
-
-    @section('description')
-        <textarea id='description' name='description' rows='20' cols='90'>
-		{{ $invoice->proposal->description }}
-    </textarea>
-        <!------------------------------------------- SCRIPT CKEDITOR---------------------- -->
-        <script>
-            Jodit.make('textarea[name=\"description\"]', {
-                language: 'pt_BR'
-            });
-        </script>
-    @endsection
-
-
-
-    @section('main')
-        <section class='container' id='productsProposals'>
-            <div class='row mt-5'>
-                <label class='labels' for=''>
-                    PRODUTOS ATUAIS:
-                </label>
-            </div>
-            <div class='row table-header mt-3'>
-                <div class='col-1'>
-                    FOTO
-                </div>
-                <div class='col-1'>
-                    QTDE
-                </div>
-                <div class='col-6'>
-                    NOME
-                </div>
-                <div class='col-1'>
-                    PONTOS
-                </div>
-                <div class='col-1'>
-                    IMPOSTO
-                </div>
-                <div class='col-1'>
-                    UNITÁRIO
-                </div>
-                <div class='col-1'>
-                    PREÇO
-                </div>
-            </div>
-
-            @foreach ($productProposals as $productProposal)
-                <input type='hidden' name='product_margin[]' size='7'
-                    value='{{ (-$productProposal->product->price * $productProposal->product->tax_rate) / 100 - $productProposal->product->cost1 - $productProposal->product->cost2 - $productProposal->product->cost3 + $productProposal->product->price }}'>
-                <input type='hidden' name='product_work_hours[]' size='4'
-                    value='{{ $productProposal->product->work_hours }}'>
-                <input type='hidden' name='product_points[]' size='4'
-                    value='{{ $productProposal->product->points }}'>
-                <input type='hidden' name='product_cost[]' size='7'
-                    value='{{ $productProposal->product->cost1 + $productProposal->product->cost2 + $productProposal->product->cost3 }}'>
-                <input type='hidden' name='product_tax_rate[]' size='7'
-                    value='{{ ($productProposal->product->price * $productProposal->product->tax_rate) / 100 }}'>
-                <div class='row table2 position-relative'
-                    style='
-             color: {{ $principalColor }};
-             border-left-color: {{ $complementaryColor }}
-             '>
-                    <a
-                        class='stretched-link 'href=' {{ route('proposal.show', ['proposal' => $productProposal->proposal_id]) }}'>
-                    </a>
-                    <div class='cel col-1'>
-                        <image src='{{ $productProposal->product->image_url }}' style='width:50px;height:50px; margin: 5px'>
-                            </a>
-                    </div>
-                    <div class='cel col-1'>
-                        {{ number_format($productProposal->amount) }}
-                    </div>
-                    <div class='cel col-6'>
-                        {{ $productProposal->product->name }}
-                    </div>
-                    <div class='cel col-1'>
-                        {{ number_format($productProposal->product->points) }}
-                    </div>
-                    <div class='cel col-1'>
-                        {{ number_format(($productProposal->product->price * $productProposal->product->tax_rate) / 100, 2, ',', '.') }}
-                    </div>
-                    <div class='cel col-1'>
-                        {{ formatCurrency($productProposal->product->price) }}
-                    </div>
-                    <div class='cel col-1'>
-                        {{ formatCurrency($productProposal->subtotalPrice) }}
-                    </div>
-                </div>
-            @endforeach
-            <div class='row mt-1'>
-                <div class='cel offset-8 col-2 table-header justify-content-end'
-                    style='background-color: {{ $oppositeColor }}'>
-                    desconto:
-                </div>
-                <div class='cel col-2 justify-content-end' style='font-weight: 600;color:{{ $principalColor }}'>
-                    {{ formatCurrencyReal($invoice->proposal->discount) }}
-                </div>
-            </div>
-            <div class='row mt-1'>
-                <div class='cel offset-8 col-2  table-header justify-content-end'>
-                    TOTAL:
-                </div>
-                <div class='cel col-2 justify-content-end' style='font-weight: 600;color:{{ $principalColor }}'>
-                    @if ($invoice->totalPrice >= 0)
-                        <input type='decimal' id='totalPrice' maxlength='11' onkeyup="formatCurrencyReal('totalPrice')"
-                            name='totalPrice' value='{{ formatCurrency($invoice->totalPrice) }}'
-                            style='text-align:right;width: 150px'>
-                    @else
-                        <input type='decimal' id='totalPrice' maxlength='11' onkeyup="formatCurrencyReal('totalPrice')"
-                            name='totalPrice' value='{{ formatCurrency($invoice->totalPrice * -1) }}'
-                            style='text-align:right;width: 150px'>
-                    @endif
-                </div>
-            </div>
-        </section>
-    @endsection
+        <x-form.actions :cancelHref="route('invoice.show', ['invoice' => $invoice])" />
+    </form>
+@endsection

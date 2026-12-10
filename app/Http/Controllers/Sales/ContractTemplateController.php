@@ -71,7 +71,6 @@ class ContractTemplateController extends Controller {
 
         return view('sales.contractsTemplates.editContractTemplate', compact(
                         'contractTemplate',
-                        'accounts',
         ));
     }
 

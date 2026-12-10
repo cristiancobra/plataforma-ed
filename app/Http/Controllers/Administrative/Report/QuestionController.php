@@ -63,7 +63,7 @@ class QuestionController extends Controller {
     public function edit(Question $question) {
         $status = Question::returnStatus();
         
-        return view('reports.questions.edit', compact(
+        return view('administrative.reports.questions.edit', compact(
                         'question',
                         'status',
         ));

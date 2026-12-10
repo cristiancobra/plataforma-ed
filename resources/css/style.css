@@ -52,7 +52,7 @@ html,body{
     grid-area: main2;
     min-height: calc(100vh - var(--nav-height));
     background-color: rgb(221, 221, 221);
-    overflow-x: hidden;
+    overflow-x: auto; /* auto em vez de hidden: o que estourar a largura rola em vez de ficar cortado */
     padding:4%;
     padding-top:1%;
     padding-bottom: 5%;
@@ -875,4 +875,14 @@ h5{
         text-overflow: ellipsis;
         white-space: nowrap;
     }
+}
+
+/* rede de segurança para telas antigas: campos com largura fixa (size, style width) nunca passam da largura
+   do container. Formulários novos usam os componentes x-form.* (.form-control / .form-select). */
+.main2 input:not([type=checkbox]):not([type=radio]):not([type=submit]):not([type=button]),
+.main2 select,
+.main2 textarea,
+.main2 img,
+.main2 table {
+    max-width: 100%;
 }

@@ -1,135 +1,84 @@
 @extends('layouts/master')
 
-@if (app('request')->input('typeTransactions') == 'crédito')
-    @section('title', 'ENTRADAS')
-@else
-    @section('title', 'SAÍDAS')
-@endif
+@php
+    $type = $transaction->type ?? ($transaction->value < 0 ? 'débito' : 'crédito');
+
+    $invoiceLabel = fn ($invoice) => trim(
+        $invoice->id . ' - ' . ($invoice->opportunity?->company?->name ?? $invoice->company?->name ?? ''),
+    ) . ' - ' . formatCurrencyReal($invoice->totalPrice) . ' - ' . dateBr($invoice->pay_day);
+
+    $invoiceOptions = [];
+    if ($transaction->invoice_id) {
+        $invoiceOptions[$transaction->invoice_id] = $transaction->invoice
+            ? $invoiceLabel($transaction->invoice)
+            : (string) $transaction->invoice_id;
+    }
+    foreach ($invoices as $invoice) {
+        $invoiceOptions[$invoice->id] = $invoiceLabel($invoice);
+    }
+
+    $bankAccountOptions = [];
+    if ($transaction->bank_account_id) {
+        $bankAccountOptions[$transaction->bank_account_id] = $transaction->bankAccount?->name ?? (string) $transaction->bank_account_id;
+    }
+    foreach ($bankAccounts as $bankAccount) {
+        $bankAccountOptions[$bankAccount->id] = $bankAccount->name;
+    }
+
+    $userOptions = [];
+    if ($transaction->user_id) {
+        $userOptions[$transaction->user_id] = $transaction->user?->contact?->name ?? (string) $transaction->user_id;
+    }
+    foreach ($users as $user) {
+        $userOptions[$user->id] = $user->contact?->name;
+    }
+@endphp
+
+@section('title', $type == 'crédito' ? 'ENTRADAS' : 'SAÍDAS')
 
 @section('image-top')
     <i class="fas fa-exchange-alt"></i>
 @endsection
 
 @section('buttons')
-
     <x-buttons.list model='transaction' :principalColor=$principalColor ?? null />
 @endsection
 
 @section('main')
-    @if (Session::has('failed'))
-        <div class="alert alert-danger">
-            {{ Session::get('failed') }}
-            @php
-                Session::forget('failed');
-            @endphp
-        </div>
-    @endif
-    <div>
-        <form
-            action=" {{ route('transaction.update', [
-                'transaction' => $transaction,
-                'typeTransactions' => 'débito',
-            ]) }} "
-            method="post" style="color: var(--principal-color, #874983)">
-            @csrf
-            @method('put')
-            <label class="labels" for="">REGISTRADO POR:</label>
-            <select name="user_id">
-                <option class="fields" value="{{ $transaction->user_id }}">
-                    {{ $transaction->user->contact->name }}
-                </option>
-                @foreach ($users as $user)
-                    <option class="fields" value="{{ $user->id }}">
-                        {{ $user->contact->name }}
-                    </option>
-                @endforeach
-            </select>
-            <br>
-            <br>
-            <label class="labels" for="">CONTA: </label>
-            <select name="bank_account_id">
-                <option class="fields" value="{{ $transaction->bank_account_id }}">
-                    {{ $transaction->bankAccount->name }}
-                </option>
-                @foreach ($bankAccounts as $bankAccount)
-                    <option class="fields" value="{{ $bankAccount->id }}">
-                        {{ $bankAccount->name }}
-                    </option>
-                @endforeach
-            </select>
-            <br>
-            <label class="labels" for="">FATURA: </label>
-            <select name="invoice_id">
-                <option class="fields" value="{{ $transaction->invoice_id }}">
-                    {{ $transaction->invoice_id }}
-                </option>
-                @foreach ($invoices as $invoice)
-                    <option class="fields" value="{{ $invoice->id }}">
-                        {{ $invoice->id }} -
-                        @if (isset($invoice->opportunity))
-                            {{ $invoice->opportunity->company->name }}
-                        @else
-                            {{ $invoice->company->name }}
-                        @endif
-                        - {{ formatCurrencyReal($invoice->totalPrice) }}
-                        - {{ dateBr($invoice->pay_day) }}
-                    </option>
-                @endforeach
-            </select>
-            <br>
-            <label class="labels" for="">
-                TIPO:
-            </label>
-            {{ app('request')->input('typeTransactions') }}
-            <br>
-            <label class="labels" for="">
-                DATA:
-            </label>
-            <input type="date" name="pay_day" size="20" value="{{ $transaction->pay_day }}"><span
-                class="fields"></span>
-            <br>
+    <form action="{{ route('transaction.update', ['transaction' => $transaction, 'typeTransactions' => $type]) }}"
+        method="post">
+        @csrf
+        @method('put')
 
-            <label class="labels" for="">
-                VALOR:
-            </label>
-            @if ($transaction->value < 0)
-                <input type="decimal" name="value" size='12' style="text-align: right" id='value'
-                    onkeyup="formatCurrencyReal('value')" value="{{ formatCurrencyReal($transaction->value * -1) }}">
-            @else
-                <input type="decimal" name="value" size='12' style="text-align: right" id='value'
-                    onkeyup="formatCurrencyReal('value')" value="{{ formatCurrencyReal($transaction->value * -1) }}">
-            @endif
-            @if ($errors->has('value'))
-                <span class="text-danger">{{ $errors->first('value') }}</span>
-            @endif
-            <br>
+        <x-form.section title="ORIGEM" icon="fas fa-university">
+            <div class="row">
+                <x-form.select name="user_id" label="REGISTRADO POR:" :options="$userOptions" :selected="$transaction->user_id"
+                    :placeholder="false" col="md-4" />
+                <x-form.select name="bank_account_id" label="CONTA:" :options="$bankAccountOptions"
+                    :selected="$transaction->bank_account_id" :placeholder="false" col="md-4" />
+                <x-form.select name="invoice_id" label="FATURA:" :options="$invoiceOptions" :selected="$transaction->invoice_id"
+                    :placeholder="false" col="md-4" />
+            </div>
+        </x-form.section>
 
-            <label class="labels" for="">
-                MEIO DE PAGAMENTO:
-            </label>
-            {{ createSimpleSelect('payment_method', 'fields', returnPaymentMethods(), $transaction->payment_method) }}
-            <br>
-            <br>
-            <label class="labels" for="">
-                OBSERVAÇÕES:
-            </label>
-            <br>
-            <textarea id="description" name="observations" rows="5" cols="90" value="{{ old('observations') }}">
-		{{ $transaction->observations }}
-        </textarea>
-            <!------------------------------------------- SCRIPT CKEDITOR---------------------- -->
-            <script>
-                Jodit.make('textarea[name=\"description\"]', { language: 'pt_BR' });
-            </script>
-            <br>
-            <br>
-            <input class="btn btn-secondary" type="submit" value="ATUALIZAR">
-        </form>
-    </div>
-    <br>
-    <br>
-@endsection
+        <x-form.section title="PAGAMENTO" icon="fas fa-dollar-sign">
+            <div class="row">
+                <div class="col-12 col-md-3 mb-3">
+                    <x-form.label>TIPO:</x-form.label>
+                    <div class="form-control-plaintext">{{ $type }}</div>
+                </div>
+                <x-form.input type="date" name="pay_day" label="DATA:"
+                    :value="$transaction->pay_day ? date('Y-m-d', strtotime($transaction->pay_day)) : null" col="md-3" />
+                <x-form.input name="value" label="VALOR:" currency :value="formatCurrencyReal(abs($transaction->value))" col="md-3" />
+                <x-form.select name="payment_method" label="MEIO DE PAGAMENTO:" :options="returnPaymentMethods()"
+                    :selected="$transaction->payment_method" :placeholder="false" col="md-3" />
+            </div>
+        </x-form.section>
 
+        <x-form.section title="OBSERVAÇÕES" icon="fas fa-align-left">
+            <x-form.textarea name="observations" :value="$transaction->observations" rows="5" editor />
+        </x-form.section>
 
-@section('js-scripts')
+        <x-form.actions :cancelHref="route('transaction.show', ['transaction' => $transaction])" />
+    </form>
 @endsection

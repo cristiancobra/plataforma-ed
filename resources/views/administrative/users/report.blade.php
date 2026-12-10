@@ -10,6 +10,7 @@
 @endsection
 
 @section('main')
+    <div class="table-responsive">
     <table class="table-list">
         <tr>
             <td class="table-list-header">
@@ -36,11 +37,13 @@
                     @endif
                     <br>
                 </td>
+            </tr>
         @endforeach
     </table>
-    <p style="text-align: right">
+    </div>
+    <div class="text-end overflow-auto">
         <br>
         {{ $users->links() }}
-    </p>
+    </div>
     <br>
 @endsection

@@ -3,20 +3,16 @@
     Variáveis: $company (nova ou existente), $contacts, $states, $types, $statuses, $sectors, $businessModelTypes.
 --}}
 @php
-    // <option>s de um select; $options pode ser lista simples ou valor => rótulo.
+    // opções de um select (valor => rótulo); lista simples vira valor = rótulo.
     // Um valor gravado que não está na lista (dado antigo) continua aparecendo selecionado.
-    $options = function ($options, $field, $placeholder = null) use ($company) {
+    $opts = function ($options, $field) use ($company) {
         $options = array_is_list($options) ? array_combine($options, $options) : $options;
         $current = (string) old($field, $company->$field);
         if ($current !== '' && !array_key_exists($current, $options)) {
             $options = [$current => $current] + $options;
         }
-        $html = $placeholder !== null ? '<option value="">' . e($placeholder) . '</option>' : '';
-        foreach ($options as $value => $label) {
-            $html .= '<option value="' . e($value) . '"' . ((string) $value === $current ? ' selected' : '') . '>' . e($label) . '</option>';
-        }
 
-        return new \Illuminate\Support\HtmlString($html);
+        return $options;
     };
     $selectedContacts = collect(old('contacts', $company->exists ? $company->contacts->pluck('id')->all() : []))
         ->map(fn ($id) => (int) $id)
@@ -25,231 +21,112 @@
 
 <x-form.section title="IDENTIFICAÇÃO" icon="fas fa-id-card">
     <div class="row">
-        <div class="col-md-8">
-            <x-form.label for="name" required>NOME:</x-form.label>
-            <input type="text" name="name" id="name" class="form-control" value="{{ old('name', $company->name) }}" required>
-            @error('name')
-                <span class="text-danger">{{ $message }}</span>
-            @enderror
-        </div>
-        <div class="col-md-4">
-            <x-form.label for="cnpj">CNPJ:</x-form.label>
-            <input type="text" name="cnpj" id="cnpj" class="form-control" value="{{ old('cnpj', $company->cnpj) }}">
-            @error('cnpj')
-                <span class="text-danger">{{ $message }}</span>
-            @enderror
-        </div>
+        <x-form.input name="name" label="NOME:" :value="$company->name" col="md-8" required />
+        <x-form.input name="cnpj" label="CNPJ:" :value="$company->cnpj" col="md-4" />
     </div>
-    <div class="row mt-3">
-        <div class="col-md-4">
-            <x-form.label for="type">TIPO:</x-form.label>
-            <select name="type" id="type" class="form-select">{{ $options($types, 'type') }}</select>
-        </div>
-        <div class="col-md-4">
-            <x-form.label for="status">SITUAÇÃO:</x-form.label>
-            <select name="status" id="status" class="form-select">{{ $options($statuses, 'status', '') }}</select>
-            @error('status')
-                <span class="text-danger">{{ $message }}</span>
-            @enderror
-        </div>
+    <div class="row">
+        <x-form.select name="type" label="TIPO:" :options="$opts($types, 'type')" :selected="$company->type"
+            :placeholder="false" col="md-4" />
+        <x-form.select name="status" label="SITUAÇÃO:" :options="$opts($statuses, 'status')" :selected="$company->status"
+            placeholder="" col="md-4" />
     </div>
-    <div class="row mt-3">
-        <div class="col-md-12">
-            <x-form.label for="description">DESCRIÇÃO:</x-form.label>
-            <textarea name="description" id="description" class="form-control" rows="2" maxlength="255">{{ old('description', $company->description) }}</textarea>
-            @error('description')
-                <span class="text-danger">{{ $message }}</span>
-            @enderror
-        </div>
+    <div class="row">
+        <x-form.textarea name="description" label="DESCRIÇÃO:" :value="$company->description" rows="2" maxlength="255"
+            col="md-12" />
     </div>
 </x-form.section>
 
 <x-form.section title="SITUAÇÃO CADASTRAL (CADIN)" icon="fas fa-file-invoice-dollar"
     hint="Situação no Cadastro Informativo de créditos não quitados do setor público.">
     <div class="row">
-        <div class="col-md-4">
-            <x-form.label for="cadin_estadual">CADIN ESTADUAL:</x-form.label>
-            <select name="cadin_estadual" id="cadin_estadual" class="form-select">
-                {{ $options(\App\Models\Company::cadinStatusOptions(), 'cadin_estadual', 'Não consultado') }}
-            </select>
-            @error('cadin_estadual')
-                <span class="text-danger">{{ $message }}</span>
-            @enderror
-        </div>
-        <div class="col-md-4">
-            <x-form.label for="cadin_federal">CADIN FEDERAL:</x-form.label>
-            <select name="cadin_federal" id="cadin_federal" class="form-select">
-                {{ $options(\App\Models\Company::cadinStatusOptions(), 'cadin_federal', 'Não consultado') }}
-            </select>
-            @error('cadin_federal')
-                <span class="text-danger">{{ $message }}</span>
-            @enderror
-        </div>
-        <div class="col-md-4">
-            <x-form.label for="cadin_checked_at">DATA DA CONSULTA:</x-form.label>
-            <input type="date" name="cadin_checked_at" id="cadin_checked_at" class="form-control"
-                value="{{ old('cadin_checked_at', $company->cadin_checked_at?->format('Y-m-d')) }}">
-            @error('cadin_checked_at')
-                <span class="text-danger">{{ $message }}</span>
-            @enderror
-        </div>
+        <x-form.select name="cadin_estadual" label="CADIN ESTADUAL:"
+            :options="$opts(\App\Models\Company::cadinStatusOptions(), 'cadin_estadual')"
+            :selected="$company->cadin_estadual" placeholder="Não consultado" col="md-4" />
+        <x-form.select name="cadin_federal" label="CADIN FEDERAL:"
+            :options="$opts(\App\Models\Company::cadinStatusOptions(), 'cadin_federal')"
+            :selected="$company->cadin_federal" placeholder="Não consultado" col="md-4" />
+        <x-form.input type="date" name="cadin_checked_at" label="DATA DA CONSULTA:"
+            :value="$company->cadin_checked_at?->format('Y-m-d')" col="md-4" />
     </div>
 </x-form.section>
 
 <x-form.section title="CONTATO" icon="fas fa-address-book">
     <div class="row">
-        <div class="col-md-6">
-            <x-form.label for="email">EMAIL:</x-form.label>
-            <input type="email" name="email" id="email" class="form-control" value="{{ old('email', $company->email) }}">
-            @error('email')
-                <span class="text-danger">{{ $message }}</span>
-            @enderror
-        </div>
-        <div class="col-md-6">
-            <x-form.label for="financial_email">EMAIL FINANCEIRO:</x-form.label>
-            <input type="email" name="financial_email" id="financial_email" class="form-control"
-                value="{{ old('financial_email', $company->financial_email) }}">
-            @error('financial_email')
-                <span class="text-danger">{{ $message }}</span>
-            @enderror
-        </div>
+        <x-form.input type="email" name="email" label="EMAIL:" :value="$company->email" col="md-6" />
+        <x-form.input type="email" name="financial_email" label="EMAIL FINANCEIRO:" :value="$company->financial_email"
+            col="md-6" />
     </div>
-    <div class="row mt-3">
-        <div class="col-md-4">
-            <x-form.label for="phone">TELEFONE:</x-form.label>
-            <input type="text" name="phone" id="phone" class="form-control" value="{{ old('phone', $company->phone) }}">
-            @error('phone')
-                <span class="text-danger">{{ $message }}</span>
-            @enderror
-        </div>
-        <div class="col-md-8">
-            <x-form.label for="site">SITE:</x-form.label>
-            <input type="url" name="site" id="site" class="form-control" placeholder="https://"
-                value="{{ old('site', $company->site) }}">
-            @error('site')
-                <span class="text-danger">{{ $message }}</span>
-            @enderror
-        </div>
+    <div class="row">
+        <x-form.input name="phone" label="TELEFONE:" :value="$company->phone" col="md-4" />
+        <x-form.input type="url" name="site" label="SITE:" :value="$company->site" placeholder="https://" col="md-8" />
     </div>
 </x-form.section>
 
 <x-form.section title="LOCALIZAÇÃO" icon="fas fa-map-marker-alt">
     <div class="row">
-        <div class="col-md-8">
-            <x-form.label for="address">ENDEREÇO:</x-form.label>
-            <input type="text" name="address" id="address" class="form-control" value="{{ old('address', $company->address) }}">
-        </div>
-        <div class="col-md-4">
-            <x-form.label for="neighborhood">BAIRRO:</x-form.label>
-            <input type="text" name="neighborhood" id="neighborhood" class="form-control"
-                value="{{ old('neighborhood', $company->neighborhood) }}">
-        </div>
+        <x-form.input name="address" label="ENDEREÇO:" :value="$company->address" col="md-8" />
+        <x-form.input name="neighborhood" label="BAIRRO:" :value="$company->neighborhood" col="md-4" />
     </div>
-    <div class="row mt-3">
-        <div class="col-md-3">
-            <x-form.label for="zip_code">CEP:</x-form.label>
-            <input type="text" name="zip_code" id="zip_code" class="form-control" value="{{ old('zip_code', $company->zip_code) }}">
-        </div>
-        <div class="col-md-3">
-            <x-form.label for="city">CIDADE:</x-form.label>
-            <input type="text" name="city" id="city" class="form-control" value="{{ old('city', $company->city) }}">
-        </div>
-        <div class="col-md-3">
-            <x-form.label for="state">ESTADO:</x-form.label>
-            <select name="state" id="state" class="form-select">{{ $options($states, 'state', '') }}</select>
-        </div>
-        <div class="col-md-3">
-            <x-form.label for="country">PAÍS:</x-form.label>
-            <input type="text" name="country" id="country" class="form-control" value="{{ old('country', $company->country) }}">
-        </div>
+    <div class="row">
+        <x-form.input name="zip_code" label="CEP:" :value="$company->zip_code" col="md-3" />
+        <x-form.input name="city" label="CIDADE:" :value="$company->city" col="md-3" />
+        <x-form.select name="state" label="ESTADO:" :options="$opts($states, 'state')" :selected="$company->state"
+            placeholder="" col="md-3" />
+        <x-form.input name="country" label="PAÍS:" :value="$company->country" col="md-3" />
     </div>
 </x-form.section>
 
 <x-form.section title="REDES SOCIAIS" icon="fas fa-share-alt">
     <div class="row">
         @foreach (['instagram' => 'INSTAGRAM', 'facebook' => 'FACEBOOK', 'linkedin' => 'LINKEDIN', 'twitter' => 'TWITTER'] as $field => $label)
-            <div class="col-md-3">
-                <x-form.label for="{{ $field }}">{{ $label }}:</x-form.label>
-                <input type="text" name="{{ $field }}" id="{{ $field }}" class="form-control" value="{{ old($field, $company->$field) }}">
-            </div>
+            <x-form.input :name="$field" :label="$label . ':'" :value="$company->$field" col="md-3" />
         @endforeach
     </div>
 </x-form.section>
 
 <x-form.section title="ÁREAS DE ATUAÇÃO" icon="fas fa-briefcase">
-    <div class="row g-3">
+    <div class="row">
         @foreach (range(1, 5) as $i)
-            <div class="col-md-4">
-                <x-form.label for="field_of_activity_{{ $i }}">ÁREA {{ $i }}:</x-form.label>
-                <input type="text" name="field_of_activity_{{ $i }}" id="field_of_activity_{{ $i }}" class="form-control"
-                    value="{{ old("field_of_activity_$i", $company->{"field_of_activity_$i"}) }}">
-            </div>
+            <x-form.input :name="'field_of_activity_' . $i" :label="'ÁREA ' . $i . ':'"
+                :value="$company->{'field_of_activity_' . $i}" col="md-4" />
         @endforeach
     </div>
 </x-form.section>
 
 <x-form.section title="PERFIL" icon="fas fa-chart-line">
     <div class="row">
-        <div class="col-md-4">
-            <x-form.label for="employees">QUANTIDADE DE EMPREGADOS:</x-form.label>
-            <input type="number" min="0" step="1" name="employees" id="employees" class="form-control text-end"
-                value="{{ old('employees', $company->employees) }}">
-            @error('employees')
-                <span class="text-danger">{{ $message }}</span>
-            @enderror
-        </div>
-        <div class="col-md-4">
-            <x-form.label for="client_number">QUANTIDADE DE CLIENTES:</x-form.label>
-            <input type="number" min="0" step="1" name="client_number" id="client_number" class="form-control text-end"
-                value="{{ old('client_number', $company->client_number) }}">
-            @error('client_number')
-                <span class="text-danger">{{ $message }}</span>
-            @enderror
-        </div>
-        <div class="col-md-4">
-            <x-form.label for="revenues">FATURAMENTO (R$):</x-form.label>
-            <input type="number" min="0" step="1" name="revenues" id="revenues" class="form-control text-end"
-                value="{{ old('revenues', $company->revenues) }}">
-            @error('revenues')
-                <span class="text-danger">{{ $message }}</span>
-            @enderror
-        </div>
+        <x-form.input type="number" min="0" step="1" name="employees" label="QUANTIDADE DE EMPREGADOS:"
+            :value="$company->employees" class="text-end" col="md-4" />
+        <x-form.input type="number" min="0" step="1" name="client_number" label="QUANTIDADE DE CLIENTES:"
+            :value="$company->client_number" class="text-end" col="md-4" />
+        <x-form.input type="number" min="0" step="1" name="revenues" label="FATURAMENTO (R$):"
+            :value="$company->revenues" class="text-end" col="md-4" />
     </div>
-    <div class="row mt-3">
-        <div class="col-md-4">
-            <x-form.label for="sector">SETOR:</x-form.label>
-            <select name="sector" id="sector" class="form-select">{{ $options($sectors, 'sector', '') }}</select>
-        </div>
-        <div class="col-md-4">
-            <x-form.label for="business_model">MODELO DE NEGÓCIOS:</x-form.label>
-            <select name="business_model" id="business_model" class="form-select">{{ $options($businessModelTypes, 'business_model', '') }}</select>
-        </div>
-        <div class="col-md-4">
-            <x-form.label for="competitive_advantage">DIFERENCIAL COMPETITIVO:</x-form.label>
-            <input type="text" name="competitive_advantage" id="competitive_advantage" class="form-control"
-                value="{{ old('competitive_advantage', $company->competitive_advantage) }}">
-        </div>
+    <div class="row">
+        <x-form.select name="sector" label="SETOR:" :options="$opts($sectors, 'sector')" :selected="$company->sector"
+            placeholder="" col="md-4" />
+        <x-form.select name="business_model" label="MODELO DE NEGÓCIOS:" :options="$opts($businessModelTypes, 'business_model')"
+            :selected="$company->business_model" placeholder="" col="md-4" />
+        <x-form.input name="competitive_advantage" label="DIFERENCIAL COMPETITIVO:"
+            :value="$company->competitive_advantage" col="md-4" />
     </div>
-    <div class="row mt-3">
-        <div class="col-md-12">
-            <x-form.label for="value_offer">PROPOSTA DE VALOR:</x-form.label>
-            <textarea name="value_offer" id="value_offer" class="form-control" rows="4">{{ old('value_offer', $company->value_offer) }}</textarea>
-        </div>
+    <div class="row">
+        <x-form.textarea name="value_offer" label="PROPOSTA DE VALOR:" :value="$company->value_offer" rows="4"
+            col="md-12" />
     </div>
 </x-form.section>
 
 @if ($contacts->isNotEmpty())
     <x-form.section title="EQUIPE" icon="fas fa-users" hint="Contatos que trabalham nesta organização.">
-        <div class="row border rounded p-2 mx-0" style="max-height: 260px; overflow-y: auto;">
-            @foreach ($contacts as $contact)
-                <div class="col-md-4">
-                    <div class="form-check">
-                        <input class="form-check-input" type="checkbox" name="contacts[]" value="{{ $contact->id }}"
-                            id="contact_{{ $contact->id }}" @checked(in_array($contact->id, $selectedContacts))>
-                        <label class="form-check-label" for="contact_{{ $contact->id }}">{{ $contact->name }}</label>
+        <div class="border rounded p-2" style="max-height: 260px; overflow-y: auto;">
+            <div class="row g-0">
+                @foreach ($contacts as $contact)
+                    <div class="col-12 col-md-4">
+                        <x-form.checkbox name="contacts[]" :value="$contact->id" :label="$contact->name" spacing=""
+                            :checked="in_array($contact->id, $selectedContacts)" />
                     </div>
-                </div>
-            @endforeach
+                @endforeach
+            </div>
         </div>
     </x-form.section>
 @endif

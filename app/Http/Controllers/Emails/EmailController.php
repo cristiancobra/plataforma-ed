@@ -45,7 +45,6 @@ class EmailController extends Controller {
 				->get();
 
 		return view('emails.create', compact(
-						'accounts',
 						'contacts',
 		));
 	}

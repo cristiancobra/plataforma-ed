@@ -18,9 +18,6 @@
         @csrf
         @include('sales.companies._form')
 
-        <div class="d-flex gap-2 justify-content-end align-items-center mt-4">
-            <x-buttons.cancel />
-            <x-buttons.save title="Criar organização" :principalColor="$principalColor" />
-        </div>
+        <x-form.actions saveTitle="Criar organização" />
     </form>
 @endsection

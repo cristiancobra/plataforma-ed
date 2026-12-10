@@ -10,54 +10,25 @@
 @endsection
 
 @section('buttons')
-
     <x-buttons.list model='user' :principalColor=$principalColor ?? null />
 @endsection
 
 @section('main')
-    @if (Session::has('failed'))
-        <div class="alert alert-danger">
-            {{ Session::get('failed') }}
-            @php
-                Session::forget('failed');
-            @endphp
-        </div>
-    @endif
-    <div>
-        <form action="{{ route('user.store') }}" method="post">
-            @csrf
-            <label class="labels"'for="">Contato: </label>
-            {{ createSelectIdName('contact_id', 'fields', $contacts, null) }}
-            {{ createButtonAdd('contact.create', 'type', 'equipe') }}
-            <br>
-            <label class="labels"for="">Email (login): </label>
-            <input class="fields" type="text" name="email" value="{{ old('email') }}">
-            @if ($errors->has('email'))
-                <span class="text-danger">{{ $errors->first('email') }}</span>
-            @endif
-            <br>
-            <br>
-            <label class="labels"'for="">Perfil: </label>
-            <select name="perfil">
-                <option class="fields" value="administrador">
-                    administrador
-                </option>
-                <option class="fields" value="equipe">
-                    equipe
-                </option>
-                <option class="fields" value="funcionario">
-                    funcionário
-                </option>
-            </select>
-            <br>
-            <label class="labels"for="">Senha do usuário: </label>
-            <input class="fields" type="password" name="password" value="{{ old('password') }}">
-            @if ($errors->has('password'))
-                <span class="text-danger">{{ $errors->first('password') }}</span>
-            @endif
-            <br>
-            <br>
-            <input class="btn btn-secondary" type="submit" value="CRIAR">
-        </form>
-    </div>
+    <form action="{{ route('user.store') }}" method="post">
+        @csrf
+        <x-form.section title="ACESSO" icon="fas fa-user-lock">
+            <div class="row">
+                <x-form.select name="contact_id" label="CONTATO:" :options="$contacts" placeholder="Selecione..." col="md-6">
+                    <x-form.add-link route="contact.create" :params="['type' => 'equipe']" label="Novo contato" />
+                </x-form.select>
+                <x-form.select name="perfil" label="PERFIL:" :options="['administrador' => 'administrador', 'equipe' => 'equipe', 'funcionario' => 'funcionário']"
+                    :placeholder="false" col="md-6" />
+            </div>
+            <div class="row">
+                <x-form.input name="email" label="EMAIL (LOGIN):" col="md-6" />
+                <x-form.input type="password" name="password" label="SENHA DO USUÁRIO:" col="md-6" autocomplete="new-password" />
+            </div>
+        </x-form.section>
+        <x-form.actions saveTitle="Criar usuário" />
+    </form>
 @endsection

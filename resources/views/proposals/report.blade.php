@@ -17,35 +17,16 @@
 @endsection
 
 @section('main')
-    <div class='row mt-4'>
-        <div class="col-7">
+    <div class="row mt-4 align-items-center">
+        <div class="col-12 col-lg-7">
             <canvas id="chart" width="400" height="150"></canvas>
         </div>
-        <div class="col-5 pt-5">
-            <form id="filter" action="{{ route('proposal.report') }}" method="post" style="text-align: right">
-                @csrf
-                <select class="select"name="year">
-                    <option class="fields" value="2022">
-                        2022
-                    </option>
-                    <option class="fields" value="2021">
-                        2021
-                    </option>
-                    <option class="fields" value="2020">
-                        2020
-                    </option>
-                    <option class="fields" value="2019">
-                        2019
-                    </option>
-                </select>
-                <input class="text-button secondary" type="submit" value="FILTRAR">
-                <a class="text-button secondary" href='{{ route('proposal.report') }}'>
-                    LIMPAR
-                </a>
-            </form>
+        <div class="col-12 col-lg-5 pt-3 pt-lg-0">
+            <x-report.year-filter id="filter" :action="route('proposal.report')" :year="$year" />
         </div>
     </div>
 
+    <x-report.scroll>
     <div class="container m-0 mt-4 p-0">
         <div class="row table-header mt-5">
             <div class="col-1">
@@ -178,7 +159,7 @@
             </div>
         @endforeach
     </div>
-
+    </x-report.scroll>
 
 @endsection
 

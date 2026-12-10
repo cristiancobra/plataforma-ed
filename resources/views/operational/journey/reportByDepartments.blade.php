@@ -41,22 +41,19 @@
     </div>
 
     <div class='row mt-4'>
-        <div class="col-3">
+        <div class="col-12 col-md-6 col-lg-4">
             <canvas id="chart" width="400" height="250"></canvas>
         </div>
-        <div class="col-3 pt-5 offset-4">
+        <div class="col-12 col-md-6 col-lg-4 pt-3 pt-lg-5">
             <br>
             <span class="labels">{{ $annualTotal }}</span> horas executadas em {{ date('Y') }} .
             <br>
             <span class="labels">{{ $monthlyAverage }}</span> horas de média mensal.
-            </p>
         </div>
-        <div class="col-2 pt-5">
+        <div class="col-12 col-lg-2 pt-3 pt-lg-5 d-flex flex-wrap flex-lg-column gap-2">
             <a class='text-button primary' href='{{ route('journey.reportUsers') }}'>
                 EQUIPE
             </a>
-            <br>
-            <br>
             <a class='text-button secondary' href='{{ route('journey.reportDepartments') }}'>
                 DEPARTAMENTOS
             </a>
@@ -64,6 +61,7 @@
     </div>
 
 
+    <x-report.scroll>
     <div class="row mt-1">
         <div class="tb-header-start col-2">
             DEPARTAMENTOS
@@ -116,6 +114,7 @@
             {{ $annualTotal }}
         </div>
     </div>
+    </x-report.scroll>
 
 @endsection
 

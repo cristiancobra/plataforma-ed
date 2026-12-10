@@ -307,7 +307,7 @@ class ProductController extends Controller {
         if (isset($request->year)) {
             $year = $request->year;
         } else {
-            $year = date('y');
+            $year = date('Y');
         }
 
         $monthlyRevenues = Proposal::monthlysTotal($year, 'receita');

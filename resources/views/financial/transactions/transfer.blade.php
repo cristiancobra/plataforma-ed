@@ -10,94 +10,37 @@
 @endsection
 
 @section('buttons')
-
     <x-buttons.list model='transaction' :principalColor=$principalColor ?? null />
 @endsection
 
 @section('main')
-    @if (Session::has('failed'))
-        <div class="alert alert-danger">
-            {{ Session::get('failed') }}
-            @php
-                Session::forget('failed');
-            @endphp
-        </div>
-    @endif
-    <div>
-        <form action=" {{ route('transaction.storeTransfer') }} " method="post">
-            @csrf
-            <label class="labels" for="">REGISTRADO POR:</label>
-            <select name="user_id">
-                <option class="fields" value="{{ auth()->user()->id }}">
-                    Eu
-                </option>
-                @foreach ($users as $user)
-                    <option class="fields" value="{{ $user->id }}">
-                        {{ $user->contact->name }}
-                    </option>
-                @endforeach
-            </select>
-            <br>
-            <div class="container">
-                <div class="row mt-5 mb-5">
-                    <div class="offset-2 col-3 text-center pt-4 pb-4 rounded white" style="background-color: red">
-                        <label class="labels" for="" style="color: white">CONTA DE ORIGEM:</label>
-                        <br>
-                        <br>
-                        <select name="bank_account_id">
-                            @foreach ($bankAccounts as $bankAccount)
-                                <option class="fields" value="{{ $bankAccount->id }}">
-                                    {{ $bankAccount->name }}
-                                </option>
-                            @endforeach
-                        </select>
-                    </div>
-                    <div class="offset-2 col-3 text-center pt-4 pb-4 rounded" style="background-color: blue">
-                        <label class="labels" for="" style="color: white">CONTA DE DESTINO:</label>
-                        <br>
-                        <br>
-                        <select name="bank_account_destiny_id">
-                            @foreach ($bankAccounts as $bankAccount)
-                                <option class="fields" value="{{ $bankAccount->id }}">
-                                    {{ $bankAccount->name }}
-                                </option>
-                            @endforeach
-                        </select>
-                    </div>
-                </div>
+    <form action="{{ route('transaction.storeTransfer') }}" method="post">
+        @csrf
+
+        <x-form.section title="CONTAS" icon="fas fa-university">
+            <div class="row">
+                <x-form.select name="user_id" label="REGISTRADO POR:" :options="$users" labelField="contact.name"
+                    :selected="auth()->id()" :placeholder="false" col="md-12" />
+                <x-form.select name="bank_account_id" label="CONTA DE ORIGEM:" :options="$bankAccounts"
+                    :placeholder="false" col="md-6" />
+                <x-form.select name="bank_account_destiny_id" label="CONTA DE DESTINO:" :options="$bankAccounts"
+                    :placeholder="false" col="md-6" />
             </div>
-            <label class="labels" for="">DATA:</label>
-            @if (!empty(app('request')->input('pay_day')))
-                <input type="date" name="pay_day" value="{{ app('request')->input('pay_day') }}">
-            @else
-                <input type="date" name="pay_day" value="{{ date('d-m-y') }}">
-            @endif
-            @if ($errors->has('pay_day'))
-                <span class="text-danger">{{ $errors->first('pay_day') }}</span>
-            @endif
-            <br>
-            <label class="labels" for="">VALOR: </label>
-            @if ($errors->has('value'))
-                <span class="text-danger">{{ $errors->first('value') }}</span>
-            @endif
-            <input type="decimal" name="value" class='prices' onkeyup="formatCurrencyRealAll('input.prices')" style="text-align: right" size='12'>
-            <br>
-            <label class="labels" for="">MEIO DE PAGAMENTO: </label>
-            {{ createSimpleSelect('payment_method', 'fields', returnPaymentMethods()) }}
-            <br>
-            <br>
-            <label class="labels" for="">Observações: </label>
-            <textarea id="observations" name="observations" rows="5" cols="90" value="{{ old('observations') }}">
-        </textarea>
-            <!------------------------------------------- SCRIPT CKEDITOR---------------------- -->
-            <script>
-                Jodit.make('textarea[name=\"observations\"]', { language: 'pt_BR' });
-            </script>
-            <br>
-            <br>
-            <input class="btn btn-secondary" type="submit" value="CRIAR">
-        </form>
-    </div>
-    <br>
-    <br>
+        </x-form.section>
+
+        <x-form.section title="TRANSFERÊNCIA" icon="fas fa-dollar-sign">
+            <div class="row">
+                <x-form.input type="date" name="pay_day" label="DATA:" :value="request('pay_day') ?: date('Y-m-d')" col="md-4" />
+                <x-form.input name="value" label="VALOR:" currency col="md-4" />
+                <x-form.select name="payment_method" label="MEIO DE PAGAMENTO:" :options="returnPaymentMethods()"
+                    :placeholder="false" col="md-4" />
+            </div>
+        </x-form.section>
+
+        <x-form.section title="OBSERVAÇÕES" icon="fas fa-align-left">
+            <x-form.textarea name="observations" rows="5" editor />
+        </x-form.section>
+
+        <x-form.actions saveTitle="Criar transferência" />
+    </form>
 @endsection

@@ -13,42 +13,23 @@
     {{ createButtonFilter() }}
     {{ createButtonPdfReport('proposal') }}
 
-    <x-buttons.list model='proposal' :principalColor=$principalColor ?? null />
+    <x-buttons.list model='product' :principalColor=$principalColor ?? null />
 @endsection
 
 @section('main')
 
-    <div class='row mt-4'>
-        <div class="col">
-            <canvas id="chart" width="400" height="150"></canvas>
+    <div class="row mt-4 align-items-center">
+        <div class="col-12 col-lg-7">
+            <canvas id="chart" style="width: 100%; height: auto; max-width: 100%"></canvas>
         </div>
-        <div class="col-5 pt-5">
-            <form id="filter" action="{{ route('product.report') }}" method="post" style="text-align: right">
-                @csrf
-                <select class="select"name="year">
-                    <option class="fields" value="2022">
-                        2022
-                    </option>
-                    <option class="fields" value="2021">
-                        2021
-                    </option>
-                    <option class="fields" value="2020">
-                        2020
-                    </option>
-                    <option class="fields" value="2019">
-                        2019
-                    </option>
-                </select>
-                <input class="text-button secondary" type="submit" value="FILTRAR">
-                <a class="text-button secondary" href='{{ route('proposal.report') }}'>
-                    LIMPAR
-                </a>
-            </form>
+        <div class="col-12 col-lg-5 pt-3 pt-lg-0">
+            <x-report.year-filter id="filter" :action="route('product.report')" :year="$year" />
         </div>
     </div>
 
 
 
+    <x-report.scroll>
     <!--cabeçalho de mais vendidos-->
     <div class="row table-header mt-5">
         <div class="col justify-content-center" style='font-weight: 600'>
@@ -160,7 +141,7 @@
          '>
                     @endif
                     <a style="font-size: 13px"
-                        ref="{{ route('proposal.index', [
+                        href="{{ route('proposal.index', [
                             'category' => 'despesa',
                             'status' => 'aprovada',
                             'type' => 'receita',
@@ -186,9 +167,7 @@
     </div>
     @endforeach
     </div>
-
-
-
+    </x-report.scroll>
 
 @endsection
 

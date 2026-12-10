@@ -815,3 +815,294 @@ and open the template in the editor.
     .team-line-task { flex: 1 1 0; }
     .team-line-counters { flex: 1 1 100%; justify-content: flex-start; flex-wrap: wrap; }
 }
+
+/* componentes x-dashboard.* (cards de atalho, painéis com gráfico e lista) */
+.dash-cards {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+    gap: 1rem;
+    margin-bottom: 2rem;
+}
+
+.dash-card {
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+    border: 4px solid var(--secondary-color, #c28dbf);
+    border-radius: 12px;
+    background-color: var(--secondary-color, #c28dbf);
+    box-shadow: 0 4px 4px rgba(0, 0, 0, 0.25);
+}
+
+.dash-card-head {
+    padding: 14px 6px 10px;
+    color: #fff;
+    text-align: center;
+    text-shadow: 2px 2px 4px #000;
+}
+
+.dash-card-head i {
+    font-size: 36px;
+}
+
+.dash-card-title {
+    margin-top: 8px;
+    font-size: clamp(0.75rem, 3.4vw, 1rem);
+    font-weight: 700;
+    letter-spacing: 0.03em;
+    overflow-wrap: anywhere;
+}
+
+.dash-card-links {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 2px;
+    margin-top: auto;
+    padding: 8px 4px;
+    border-radius: 0 0 8px 8px;
+    background-color: #fff;
+}
+
+.dash-card-links a {
+    padding: 4px 8px;
+    color: var(--secondary-color, #c28dbf);
+    font-size: 20px;
+    text-decoration: none;
+}
+
+.dash-card-stats {
+    margin-top: 6px;
+    padding: 10px 6px 14px;
+    border-radius: 8px;
+    background-color: #fff;
+}
+
+.dash-panel {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 1rem;
+    margin-top: 2.5rem;
+}
+
+.dash-panel > * {
+    min-width: 0;
+}
+
+.dash-panel-chart {
+    padding: 15px;
+    border: 4px solid var(--secondary-color, #c28dbf);
+    border-radius: 8px;
+}
+
+.dash-panel-chart canvas {
+    max-width: 100%;
+}
+
+.dash-list-item {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: 0 0.75rem;
+    margin-bottom: 0.4rem;
+    padding: 0.5rem 0.75rem;
+    border-left: 4px solid var(--principal-color, #874983);
+    border-radius: 6px;
+    background-color: #fff;
+    color: inherit;
+    text-decoration: none;
+}
+
+.dash-list-item:hover {
+    background-color: color-mix(in srgb, var(--secondary-color, #c28dbf) 25%, white);
+}
+
+.dash-list-item-subtitle {
+    color: #6c757d;
+    font-size: 0.85rem;
+}
+
+@media (max-width: 575.98px) {
+    .dash-cards {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 0.75rem;
+    }
+}
+
+@media (min-width: 992px) {
+    .dash-panel {
+        grid-template-columns: minmax(180px, 1fr) 2fr 2fr;
+        align-items: start;
+    }
+}
+
+/* componente x-report.scroll: tabelas largas de relatório rolam na horizontal */
+.report-scroll {
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+}
+
+/* compensa a margem negativa das .row para a primeira coluna não ficar cortada */
+.report-scroll-inner {
+    padding: 0 calc(var(--bs-gutter-x, 1.5rem) * 0.5);
+}
+
+/* primeira coluna (rótulos das linhas) fixa ao rolar na horizontal */
+.report-scroll .row > .col-1:first-child,
+.report-scroll .row > .col-2:first-child {
+    position: sticky;
+    left: 0;
+    z-index: 2;
+}
+
+/* componentes x-dashboard.ledger / ledger-row / summary (dashboard financeiro) */
+.dash-ledger {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 1rem;
+    margin-top: 2rem;
+}
+
+.dash-ledger > * {
+    min-width: 0;
+}
+
+.dash-ledger-body {
+    padding: 10px;
+    border: 4px solid var(--secondary-color, #c28dbf);
+    border-radius: 12px;
+    font-weight: 600;
+}
+
+.dash-ledger-row {
+    position: relative;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 2px 12px;
+    margin-bottom: 0.4rem;
+    padding: 0.5rem 0.75rem;
+    border-left: 4px solid var(--ledger-color);
+    border-radius: 6px;
+    background-color: #fff;
+    color: var(--principal-color, #874983);
+    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.08);
+}
+
+.dash-ledger-row:hover {
+    background-color: color-mix(in srgb, var(--secondary-color, #c28dbf) 25%, white);
+}
+
+.dash-ledger-row a:not(.stretched-link) {
+    position: relative;
+    z-index: 2;
+    color: inherit;
+    text-decoration: none;
+}
+
+.dash-ledger-date {
+    order: 1;
+    margin-right: auto;
+    color: var(--ledger-color);
+}
+
+.dash-ledger-value {
+    order: 2;
+    color: var(--ledger-color);
+    text-align: right;
+    white-space: nowrap;
+}
+
+.dash-ledger-text {
+    order: 3;
+    flex: 1 1 100%;
+    min-width: 0;
+    overflow-wrap: anywhere;
+}
+
+.dash-ledger-more {
+    padding-top: 0.5rem;
+    text-align: center;
+}
+
+.dash-summaries {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 1rem;
+    margin-top: 2rem;
+}
+
+.dash-summary {
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+    padding: 15px;
+    border-radius: 10px;
+    background-color: var(--principal-color, #874983);
+    box-shadow: 0 4px 4px rgba(0, 0, 0, 0.25);
+    color: #fff;
+    font-size: 15px;
+}
+
+.dash-summary-image {
+    flex: 0 0 56px;
+    width: 56px;
+}
+
+.dash-summary-rows {
+    flex: 1 1 auto;
+    min-width: 0;
+}
+
+.dash-summary-row {
+    display: flex;
+    justify-content: space-between;
+    gap: 12px;
+    color: #fff;
+    text-decoration: none;
+}
+
+.dash-summary-label {
+    min-width: 0;
+    overflow-wrap: anywhere;
+}
+
+.dash-summary-value {
+    white-space: nowrap;
+}
+
+@media (min-width: 768px) {
+    .dash-summaries {
+        grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    }
+
+    .dash-ledger-row {
+        flex-wrap: nowrap;
+    }
+
+    .dash-ledger-date {
+        order: 0;
+        flex: 0 0 90px;
+        margin-right: 0;
+    }
+
+    .dash-ledger-text {
+        order: 0;
+        flex: 1 1 0;
+        overflow: hidden;
+        text-overflow: ellipsis;
+        white-space: nowrap;
+    }
+
+    .dash-ledger-value {
+        order: 0;
+        flex: 0 0 110px;
+    }
+}
+
+@media (min-width: 992px) {
+    .dash-ledger {
+        grid-template-columns: minmax(180px, 1fr) 5fr;
+        align-items: start;
+    }
+}

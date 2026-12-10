@@ -18,9 +18,6 @@
         @csrf
         @include('sales.contacts._form')
 
-        <div class="d-flex gap-2 justify-content-end align-items-center mt-4">
-            <x-buttons.cancel />
-            <x-buttons.save title="Criar contato" :principalColor="$principalColor" />
-        </div>
+        <x-form.actions saveTitle="Criar contato" />
     </form>
 @endsection

@@ -10,279 +10,90 @@
 @endsection
 
 @section('main')
+    <p class="labels">INFORMAÇÕES DA PLATAFORMA</p>
+    <x-dashboard.cards>
+        <x-dashboard.card icon="fas fa-store" title="CONTAS" :links="[
+            ['icon' => 'fas fa-chart-bar', 'title' => 'contas', 'href' => route('account.report')],
+        ]" />
+        <x-dashboard.card icon="fas fa-id-card-alt" title="USUÁRIOS" :links="[
+            ['icon' => 'fas fa-chart-bar', 'title' => 'usuários', 'href' => route('user.report')],
+        ]" />
+        <x-dashboard.card icon="fas fa-bug" title="BUGS" :links="[
+            ['icon' => 'fas fa-list-alt', 'title' => 'bugs', 'href' => route('task.index', ['type' => 'bug'])],
+        ]" />
+        <x-dashboard.card icon="fas fa-id-card-alt" title="IMPORTAR CONTATOS" :links="[
+            ['icon' => 'fas fa-file-import', 'title' => 'importar contatos', 'href' => route('contact.config')],
+        ]" />
+        <x-dashboard.card icon="fas fa-palette" title="PALETAS DE CORES" :links="[
+            ['icon' => 'fas fa-palette', 'title' => 'paletas de cores', 'href' => route('configurations')],
+        ]" />
+    </x-dashboard.cards>
 
-    <!--linha 1-->
-    <div class='row mt-2 mb-3 ms-1 me-1'>
-        <div class='col'>
-            <p class="labels">
-                INFORMAÇÕES DA PLATAFORMA
-            </p>
-        </div>
-    </div>
+    <p class="labels mt-4">INFORMAÇÕES DA PLATAFORMA</p>
+    <x-dashboard.cards>
+        <x-dashboard.card icon="fas fa-university" title="ADICIONAR BANCO" :links="[
+            ['icon' => 'fas fa-list-alt', 'title' => 'adicionar banco', 'href' => route('bank.index')],
+        ]" />
+        <x-dashboard.card icon="fas fa-question" title="QUESTÕES DO RELATÓRIO" :links="[
+            ['icon' => 'fas fa-list-alt', 'title' => 'questões do relatório', 'href' => route('question.index')],
+        ]" />
+        <x-dashboard.card icon="fas fa-file-alt" title="TEXTOS DO SISTEMA" :links="[
+            ['icon' => 'fas fa-list-alt', 'title' => 'textos do sistema', 'href' => route('systemText.index')],
+        ]" />
+        <x-dashboard.card icon="fas fa-server" title="SERVIDOR SITES E PLATAFORMA" :links="[
+            ['icon' => 'fas fa-external-link-alt', 'title' => 'servidor sites e plataforma', 'href' => 'https://62.171.185.126:8090/', 'external' => true],
+        ]">
+            <p class="small text-center mb-0 pb-2 text-white">login: admin</p>
+        </x-dashboard.card>
+        <x-dashboard.card icon="fas fa-server" title="SERVIDOR NUVEM" :links="[
+            ['icon' => 'fas fa-external-link-alt', 'title' => 'servidor nuvem', 'href' => 'https://167.86.97.159:2087/', 'external' => true],
+        ]">
+            <p class="small text-center mb-0 pb-2 text-white">login: admin</p>
+        </x-dashboard.card>
+        <x-dashboard.card icon="fas fa-server" title="PAGAR SERVIDOR" :links="[
+            ['icon' => 'fas fa-external-link-alt', 'title' => 'pagar servidor', 'href' => 'https://my.contabo.com/account/login/', 'external' => true],
+        ]">
+            <p class="small text-center mb-0 pb-2 text-white">login: admin</p>
+        </x-dashboard.card>
+    </x-dashboard.cards>
 
-    <div class='row mt-2 mb-3 ms-1 me-1'>
+    <p class="labels mt-4">LINKS EXTERNOS</p>
+    <x-dashboard.cards>
+        <x-dashboard.card icon="fas fa-file-invoice" title="EMITIR NOTA FISCAL" :links="[
+            ['icon' => 'fas fa-external-link-alt', 'title' => 'emitir nota fiscal', 'href' => 'https://saocarlos.ginfes.com.br/', 'external' => true],
+        ]">
+            <p class="small text-center mb-0 pb-2 text-white">lnsc. Municipal : 58029</p>
+        </x-dashboard.card>
+        <x-dashboard.card icon="fas fa-window-maximize" title="SITES antigo" :links="[
+            ['icon' => 'fas fa-list-alt', 'title' => 'sites antigo', 'href' => '/sites'],
+        ]" />
+        <x-dashboard.card icon="fas fa-window-maximize" title="DOMÍNIOS antigo" :links="[
+            ['icon' => 'fas fa-list-alt', 'title' => 'domínios antigo', 'href' => '/domains'],
+        ]" />
+        <x-dashboard.card icon="fas fa-envelope" title="EMAILS antigo" :links="[
+            ['icon' => 'fas fa-list-alt', 'title' => 'emails antigo', 'href' => route('email.index')],
+        ]" />
+    </x-dashboard.cards>
 
-        <div class='col sales-display'>
-            <a style='text-decoration:none' href='{{ route('account.report') }}'>
-                <p class='panel-text'>
-                    <i class="fas fa-store" style="font-size:36px; ; color:white;margin-top: -15px;padding-bottom: 10px"></i>
-                    <br>
-                    CONTAS
-                </p>
-            </a>
-        </div>
-
-        <div class='col sales-display'>
-            <a style='text-decoration:none' href='{{ route('user.report') }}'>
-                <p class='panel-text'>
-                    <i class="fas fa-id-card-alt"
-                        style="font-size:36px; color:white;margin-top: -15px;padding-bottom: 10px"></i>
-                    <br>
-                    USUÁRIOS
-                </p>
-            </a>
-        </div>
-
-        <div class='col  sales-display'>
-            <a style='text-decoration:none' href='{{ route('task.index', ['type' => 'bug']) }}'>
-                <p class='panel-text'>
-                    <i class="fas fa-bug" style="font-size:36px; color:white;margin-top: -15px;padding-bottom: 10px"></i>
-                    <br>
-                    BUGS
-                </p>
-            </a>
-        </div>
-
-        <div class='col sales-display'>
-            <a style='text-decoration:none' href='{{ route('contact.config') }}'>
-                <p class='panel-text'>
-                    <i class="fas fa-id-card-alt"
-                        style="font-size:36px; color:white; margin-top: -15px;padding-bottom: 10px"></i>
-                    <br>
-                    IMPORTAR CONTATOS
-                </p>
-            </a>
-        </div>
-
-        <div class='col sales-display'>
-            <a style='text-decoration:none' href='{{ route('configurations') }}'>
-                <p class='panel-text'>
-                    <i class="fas fa-palette"
-                        style="font-size:36px; color:white; margin-top: -15px;padding-bottom: 10px "></i>
-                    <br>
-                    PALETAS DE CORES
-                </p>
-            </a>
-        </div>
-    </div>
-
-    <!--linha 2-->
-
-    <div class='row mt-5 mb-3 ms-1 me-1'>
-        <div class='col'>
-            <p class="labels">
-                INFORMAÇÕES DA PLATAFORMA
-            </p>
-        </div>
-    </div>
-
-    <div class='row mt-2 mb-3 ms-1 me-1'>
-
-        <div class='col-2 sales-display'>
-            <a style='text-decoration:none' href='{{ route('bank.index') }}'>
-                <p class='panel-text'>
-                    <i class='fas fa-university'
-                        style='font-size:36px; color:white;margin-top: -15px;padding-bottom: 10px'></i>
-                    <br>
-                    ADICIONAR BANCO
-                </p>
-            </a>
-        </div>
-
-        <div class='col-2 sales-display'>
-            <a style='text-decoration:none' href='{{ route('question.index') }}'>
-                <p class='panel-text'>
-                    <i class='fas fa-question'
-                        style='font-size:36px; color:white;margin-top: -15px;padding-bottom: 10px'></i>
-                    <br>
-                    QUESTÕES DO RELATÓRIO
-                </p>
-            </a>
-        </div>
-
-        <div class='col-2 sales-display'>
-            <a style='text-decoration:none' href='{{ route('systemText.index') }}'>
-                <p class='panel-text'>
-                    <i class='fa fa-file-text-o'
-                        style='font-size:36px; color:white;margin-top: -15px;padding-bottom: 10px'></i>
-                    <br>
-                    TEXTOS DO SISTEMA
-                </p>
-            </a>
-        </div>
-
-        <div class='col-2 sales-display'>
-            <a style='text-decoration:none' href='https://62.171.185.126:8090/'>
-                <p class='panel-text'>
-                    <i class='fa fa-file-text-o'
-                        style='font-size:36px; color:white;margin-top: -15px;padding-bottom: 10px'></i>
-                    <br>
-                    SERVIDOR SITES E PLATAFORMA
-                    <br>
-                    login: admin
-                </p>
-            </a>
-        </div>
-
-        <div class='col-2 sales-display'>
-            <a style='text-decoration:none' href='https://167.86.97.159:2087/'>
-                <p class='panel-text'>
-                    <i class='fa fa-file-text-o'
-                        style='font-size:36px; color:white;margin-top: -15px;padding-bottom: 10px'></i>
-                    <br>
-                    SERVIDOR NUVEM
-                    <br>
-                    login: admin
-                </p>
-            </a>
-        </div>
-
-        <div class='col-2 sales-display'>
-            <a style='text-decoration:none' href='https://my.contabo.com/account/login/'>
-                <p class='panel-text'>
-                    <i class='fa fa-file-text-o'
-                        style='font-size:36px; color:white;margin-top: -15px;padding-bottom: 10px'></i>
-                    <br>
-                    PAGAR SERVIDOR
-                    <br>
-                    login: admin
-                </p>
-            </a>
-        </div>
-
-    </div>
-
-    <!--linha 3-->
-
-    <div class='row mt-5 mb-3 ms-1 me-1'>
-        <div class='col'>
-            <p class="labels">
-                LINKS EXTERNOS
-            </p>
-        </div>
-    </div>
-
-    <div class='row mt-2 mb-3 ms-1 me-1'>
-
-        <div class='col-2 sales-display'>
-            <a style='text-decoration:none' href='https://saocarlos.ginfes.com.br/'>
-                <p class='panel-text'>
-                    <i class='fa fa-file-text-o'
-                        style='font-size:36px; color:white;margin-top: -15px;padding-bottom: 10px'></i>
-                    <br>
-                    EMITIR NOTA FISCAL
-                    <br>
-                    lnsc. Municipal : 58029
-                </p>
-            </a>
-        </div>
-
-        <div class='col-2 sales-display'>
-            <a style='text-decoration:none' href='/sites'>
-                <p class='panel-text'>
-                    <i class='fas fa-window-maximize'
-                        style='font-size:36px; color:white;margin-top: -15px;padding-bottom: 10px'></i>
-                    <br>
-                    SITES antigo
-                </p>
-            </a>
-        </div>
-
-        <div class='col-2 sales-display'>
-            <a style='text-decoration:none' href='/domains'>
-                <p class='panel-text'>
-                    <i class='fas fa-window-maximize'
-                        style='font-size:36px; color:white;margin-top: -15px;padding-bottom: 10px'></i>
-                    <br>
-                    DOMÍNIOS antigo
-                </p>
-            </a>
-        </div>
-
-        <div class='col-2 sales-display'>
-            <a style='text-decoration:none' href='{{ route('email.index') }}'>
-                <p class='panel-text'>
-                    <i class='fas fa-envelope'
-                        style='font-size:36px; color:white;margin-top: -15px;padding-bottom: 10px'></i>
-                    <br>
-                    EMAILS antigo
-                </p>
-            </a>
-        </div>
-
-    </div>
-
-    <!--linha 4-->
-    <div class='row mt-5 mb-3 ms-1 me-1'>
-        <div class='col'>
-            <p class="labels">
-                EMAIL (MX Route)
-            </p>
-        </div>
-    </div>
-
-    <div class='row mt-2 mb-3 ms-1 me-1'>
-
-        <div class='col-2 sales-display'>
-            <a style='text-decoration:none' href='https://acadia.mxroute.com:2083/'>
-                <p class='panel-text'>
-                    <i class='fas fa-envelope'
-                        style='font-size:36px; color:white;margin-top: -15px;padding-bottom: 10px'></i>
-                    <br>
-                    ACESSAR EMAIL DO USUÁRIO
-                </p>
-            </a>
-        </div>
-
-        <div class='col-2 sales-display'>
-            <a style='text-decoration:none' href='https://acadia.mxroute.com:2096/'>
-                <p class='panel-text'>
-                    <i class='fas fa-envelope'
-                        style='font-size:36px; color:white;margin-top: -15px;padding-bottom: 10px'></i>
-                    <br>
-                    GERENCIAR EMAILS
-                    <br>
-                    login: solucoes
-                </p>
-            </a>
-        </div>
-
-        <div class='col-2 sales-display'>
-            <a style='text-decoration:none' href='https://portal.mxroute.com/index.php'>
-                <p class='panel-text'>
-                    <i class='fas fa-envelope'
-                        style='font-size:36px; color:white;margin-top: -15px;padding-bottom: 10px'></i>
-                    <br>
-                    GERENCIAR CONTA
-                    <br>
-                    login: solucoes
-                </p>
-            </a>
-        </div>
-
-        <div class='col-2 sales-display'>
-            <a style='text-decoration:none' href='https://chat.mxroute.com/channel/support'>
-                <p class='panel-text'>
-                    <i class='fas fa-envelope'
-                        style='font-size:36px; color:white;margin-top: -15px;padding-bottom: 10px'></i>
-                    <br>
-                    SUPORTE DO EMAIL
-                    <br>
-                    login: contato@empresadigital.net.br
-                </p>
-            </a>
-        </div>
-
-    </div>
-
+    <p class="labels mt-4">EMAIL (MX Route)</p>
+    <x-dashboard.cards>
+        <x-dashboard.card icon="fas fa-envelope" title="ACESSAR EMAIL DO USUÁRIO" :links="[
+            ['icon' => 'fas fa-external-link-alt', 'title' => 'acessar email do usuário', 'href' => 'https://acadia.mxroute.com:2083/', 'external' => true],
+        ]" />
+        <x-dashboard.card icon="fas fa-envelope" title="GERENCIAR EMAILS" :links="[
+            ['icon' => 'fas fa-external-link-alt', 'title' => 'gerenciar emails', 'href' => 'https://acadia.mxroute.com:2096/', 'external' => true],
+        ]">
+            <p class="small text-center mb-0 pb-2 text-white">login: solucoes</p>
+        </x-dashboard.card>
+        <x-dashboard.card icon="fas fa-envelope" title="GERENCIAR CONTA" :links="[
+            ['icon' => 'fas fa-external-link-alt', 'title' => 'gerenciar conta', 'href' => 'https://portal.mxroute.com/index.php', 'external' => true],
+        ]">
+            <p class="small text-center mb-0 pb-2 text-white">login: solucoes</p>
+        </x-dashboard.card>
+        <x-dashboard.card icon="fas fa-envelope" title="SUPORTE DO EMAIL" :links="[
+            ['icon' => 'fas fa-external-link-alt', 'title' => 'suporte do email', 'href' => 'https://chat.mxroute.com/channel/support', 'external' => true],
+        ]">
+            <p class="small text-center mb-0 pb-2 text-white">login: contato@empresadigital.net.br</p>
+        </x-dashboard.card>
+    </x-dashboard.cards>
 @endsection

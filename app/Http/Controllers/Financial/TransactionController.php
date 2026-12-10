@@ -113,6 +113,9 @@ class TransactionController extends Controller {
      */
     public function create(Request $request) {
         $typeTransactions = $request->input('typeTransactions');
+        // a listagem envia receita/despesa; a tela trabalha com crédito/débito
+        $typeTransactions = ['receita' => 'crédito', 'despesa' => 'débito'][$typeTransactions] ?? $typeTransactions;
+        $typeInvoice = null;
         if ($typeTransactions == 'débito') {
             $invoiceTotalPrice = $request->input('invoiceTotalPrice') * -1;
         } else {
@@ -458,7 +461,7 @@ class TransactionController extends Controller {
         if (isset($request->year)) {
             $year = $request->year;
         } else {
-            $year = date('y');
+            $year = date('Y');
         }
 
 //   RECEITAS
