@@ -5,6 +5,7 @@ namespace App\Http\Middleware;
 use Closure;
 use Illuminate\Support\Facades\Auth;
 use App\Models\Account;
+use Illuminate\Database\Eloquent\Model;
 
 class Roles {
 
@@ -374,6 +375,20 @@ class Roles {
             default:
                 $permission = true;
                 break;
+        }
+
+        // Qualquer model vinculado à rota que pertença a outra conta é bloqueado, inclusive nas rotas sem case
+        // acima (update, destroy, lixeira, restaurar...). Models sem account_id (ex.: Account) não entram.
+        if ($permission) {
+            foreach ($request->route()->parameters() as $parameter) {
+                if ($parameter instanceof Model
+                    && array_key_exists('account_id', $parameter->getAttributes())
+                    && $parameter->account_id !== null
+                    && (int) $parameter->account_id !== (int) $user->account_id) {
+                    $permission = false;
+                    break;
+                }
+            }
         }
 
         if ($permission == false) {
