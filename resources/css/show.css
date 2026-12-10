@@ -577,3 +577,59 @@ box-shadow: rgba(0, 0, 0, 0.15) 6.95px 6.95px 12.6px;
         font-size: 11px;
     }
 }
+
+/* componente x-show.field-grid: pares rótulo/valor, um por linha no celular e dois no desktop */
+.field-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 0.5rem;
+    margin-bottom: 1rem;
+}
+
+.field-grid-item {
+    display: flex;
+    min-height: 2.5rem;
+    border: 1px solid #dee2e6;
+    border-radius: 0.6rem;
+    overflow: hidden;
+}
+
+.field-grid-label {
+    flex: 0 0 34%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 0.35rem 0.3rem;
+    color: white;
+    text-align: center;
+    font-size: clamp(0.62rem, 2.7vw, 0.8rem);
+    font-weight: 600;
+    letter-spacing: 0.02em;
+}
+
+.field-grid-value {
+    flex: 1;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 0.35rem 0.5rem;
+    text-align: center;
+    font-size: 0.9rem;
+    word-break: break-word;
+}
+
+@media (min-width: 768px) {
+    .field-grid {
+        grid-template-columns: 1fr 1fr;
+        gap: 0.75rem 1.5rem;
+    }
+
+    .field-grid-wide {
+        grid-column: 1 / -1;
+    }
+
+    /* rótulo do item que ocupa a linha inteira com a mesma largura dos rótulos das colunas */
+    .field-grid-wide .field-grid-label {
+        flex-basis: calc((100% - 1.5rem) / 2 * 0.34);
+    }
+}
