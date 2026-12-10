@@ -308,69 +308,15 @@
                         </div>
                     </div>
 
-                    <!--cabeçalho tarefas-->
-                    <div class='row table-header mt-2' style="background-color: {{ $principalColor }}; margin: 0;">
-                        <div class='col-1'>RESPONSÁVEL</div>
-                        <div class='col-1'>INÍCIO</div>
-                        <div class='col-7'>TAREFA</div>
-                        <div class='col-1'>CONCLUSÃO</div>
-                        <div class='col-1'>PRIORIDADE</div>
-                        <div class='col-1'>SITUAÇÃO</div>
-                    </div>
-
-                    <!--linhas de tarefas-->
-                    @foreach ($stage->tasks as $task)
-                        @if ($task->trash != 1)
-                            <div class='row table2 position-relative'
-                                style="
-             margin-left: 20px;
-             margin-right: 20px;
-             color: {{ $principalColor }};
-             border-left-color: {{ $complementaryColor }};
-             ">
-                                <a class="stretched-link" href=' {{ route('task.show', ['task' => $task->id]) }}'>
-                                </a>
-                                <div class='cel col-1'>
-                                    @if (isset($task->user->image))
-                                        <div class='profile-picture-small'>
-                                            <a class='white'
-                                                href=' {{ route('user.show', ['user' => $task->user->id]) }}'>
-                                                <img src='{{ asset($task->user->image->path) }}' width='100%'
-                                                    height='100%'>
-                                            </a>
-                                        </div>
-                                    @elseif(isset($task->user->contact->name))
-                                        <a class='white' href=' {{ route('user.show', ['user' => $task->user->id]) }}'>
-                                            {{ $task->user->contact->name }}
-                                        </a>
-                                    @else
-                                        membro da equipe excluído
-                                    @endif
-                                </div>
-                                <div class='cel col-1' style="font-weight: 600">
-                                    {{ date('d/m/Y', strtotime($task->date_start)) }}
-                                </div>
-                                <div class='cel col-7 justify-content-start'>
-                                    {{ $task->name }}
-                                </div>
-
-                                {{ formatDateDue($task) }}
-
-                                {{ formatPriority($task) }}
-
-                                {{ formatStatus($task) }}
-
-                            </div>
-                        @endif
-                    @endforeach
+                    @include('projects._tasks-list', ['tasks' => $stage->tasks])
 
 
                     <!--linha com botao ADICIONAR TAREFA-->
                     <div class='row'>
-                        <div class='col-11 d-flex justify-content-end pt-3'>
+                        <div class='col d-flex justify-content-end pt-3'>
                             adicionar tarefa nesta etapa
                         </div>
-                        <div class='col-1 d-flex justify-content-center pt-2 pb-2'>
+                        <div class='col-auto d-flex justify-content-center pt-2 pb-2'>
                             <a id="taskButtonOnOff_{{ $counter }}" class='circular-button primary'
                                 title='Criar nova tarefa' onclick='toogleAddForm("taskRow_{{ $counter }}")'>
                                 <i class='fa fa-plus' id='buttonOnOff' aria-hidden='true'></i>
@@ -508,67 +454,15 @@
                     </div>
                 </div>
 
-                <!--cabeçalho tarefas-->
-                <div class='row table-header mt-2' style="background-color: {{ $principalColor }}; margin: 0;">
-                    <div class='col-1'>RESPONSÁVEL</div>
-                    <div class='col-1'>INÍCIO</div>
-                    <div class='col-7'>TAREFA</div>
-                    <div class='col-1'>CONCLUSÃO</div>
-                    <div class='col-1'>PRIORIDADE</div>
-                    <div class='col-1'>SITUAÇÃO</div>
-                </div>
-
-                <!--linhas de tarefas-->
-                @foreach ($tasksWithoutStage as $task)
-                    @if ($task->trash != 1)
-                        <div class='row table2 position-relative'
-                            style="
-             margin-left: 20px;
-             margin-right: 20px;
-             color: {{ $principalColor }};
-             border-left-color: {{ $complementaryColor }};
-             ">
-                            <a class="stretched-link" href=' {{ route('task.show', ['task' => $task->id]) }}'>
-                            </a>
-                            <div class='cel col-1'>
-                                @if (isset($task->user->image))
-                                    <div class='profile-picture-small'>
-                                        <a class='white' href=' {{ route('user.show', ['user' => $task->user->id]) }}'>
-                                            <img src='{{ asset($task->user->image->path) }}' width='100%'
-                                                height='100%'>
-                                        </a>
-                                    </div>
-                                @elseif(isset($task->user->contact->name))
-                                    <a class='white' href=' {{ route('user.show', ['user' => $task->user->id]) }}'>
-                                        {{ $task->user->contact->name }}
-                                    </a>
-                                @else
-                                    funcionário excluído
-                                @endif
-                            </div>
-                            <div class='cel col-1' style="font-weight: 600">
-                                {{ date('d/m/Y', strtotime($task->date_start)) }}
-                            </div>
-                            <div class='cel col-7 justify-content-start'>
-                                {{ $task->name }}
-                            </div>
-                            {{ formatDateDue($task) }}
-
-                            {{ formatPriority($task) }}
-
-                            {{ formatStatus($task) }}
-
-                        </div>
-                    @endif
-                @endforeach
+                @include('projects._tasks-list', ['tasks' => $tasksWithoutStage])
 
 
                 <!--linha com botao ADICIONAR TAREFA SEM ETAPA-->
                 <div class='row'>
-                    <div class='col-11 d-flex justify-content-end pt-3'>
+                    <div class='col d-flex justify-content-end pt-3'>
                         adicionar tarefa nesta etapa
                     </div>
-                    <div class='col-1 d-flex justify-content-center pt-2 pb-2'>
+                    <div class='col-auto d-flex justify-content-center pt-2 pb-2'>
                         <a id="taskButtonOnOffExtra" class='circular-button primary' title='Criar nova tarefa'
                             onclick='toogleAddForm("taskRowExtra")'>
                             <i class='fa fa-plus' id='buttonOnOff' aria-hidden='true'></i>

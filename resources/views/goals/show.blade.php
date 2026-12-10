@@ -197,35 +197,17 @@
     </div>
 
 
-    <!--cabeçalho-->
-    <div class="row table-header" style="background-color: {{ $principalColor }}">
-        <div class='col-1'>
-            RESPONSÁVEL
-        </div>
-        <div class='col-1'>
-            CRIAÇÃO
-        </div>
-        <div class='col-4'>
-            PROJETO
-        </div>
-        <div class='col-4'>
-            DESCRIÇÃO
-        </div>
-        <div class='col-1'>
-            CONCLUSÃO
-        </div>
-        <div class='col-1'>
-            SITUAÇÃO
-        </div>
-    </div>
+    <x-table.header :background-color="$principalColor" :columns="[
+        ['label' => 'RESPONSÁVEL', 'class' => 'col-1'],
+        ['label' => 'CRIAÇÃO', 'class' => 'col-1'],
+        ['label' => 'PROJETO', 'class' => 'col-4', 'mobile' => 'title'],
+        ['label' => 'DESCRIÇÃO', 'class' => 'col-4'],
+        ['label' => 'CONCLUSÃO', 'class' => 'col-1'],
+        ['label' => 'SITUAÇÃO', 'class' => 'col-1'],
+    ]" />
     @foreach ($projects as $project)
-        <div class="row table2 position-relative"
-            style="
-         color: {{ $principalColor }};
-         border-left-color: {{ $complementaryColor }}
-         ">
-            <a class="stretched-link "href=" {{ route('project.show', ['project' => $project]) }}">
-            </a>
+        <div class="row row-link table2 position-relative" data-href="{{ route('project.show', ['project' => $project]) }}"
+            style="color: {{ $principalColor }}; border-left-color: {{ $complementaryColor }}">
             <div class='cel col-1'>
                 @if (isset($project->user->image))
                     <div class='profile-picture-small'>
@@ -251,7 +233,6 @@
 
             {{ formatStatus($project) }}
         </div>
-        </a>
     @endforeach
 @endsection
 

@@ -188,55 +188,30 @@
 
 
 
-    <div class='row table-header mt-3 mb-4'>
-        <div class='col-1'>
-            QTDE
-        </div>
-        <div class='col-1'>
-            FOTO
-        </div>
-        <div class='col-5'>
-            NOME
-        </div>
-        <div class='col-1'>
-            CUSTOS
-        </div>
-        <div class='col-1'>
-            IMPOSTO
-        </div>
-        <div class='col-1'>
-            MARGEM
-        </div>
-        <div class='col-1'>
-            UNITÁRIO
-        </div>
-        <div class='col-1'>
-            TOTAL
-        </div>
-    </div>
+    <x-table.header :background-color="$principalColor" class="mt-3 mb-4" :columns="[
+        ['label' => 'QTDE', 'class' => 'col-1'],
+        ['label' => 'FOTO', 'class' => 'col-1'],
+        ['label' => 'NOME', 'class' => 'col-5', 'mobile' => 'title'],
+        ['label' => 'CUSTOS', 'class' => 'col-1'],
+        ['label' => 'IMPOSTO', 'class' => 'col-1'],
+        ['label' => 'MARGEM', 'class' => 'col-1'],
+        ['label' => 'UNITÁRIO', 'class' => 'col-1'],
+        ['label' => 'TOTAL', 'class' => 'col-1'],
+    ]" />
 
     @php
         $counter = 0;
     @endphp
     @foreach ($productsPlannings as $productPlanning)
-        <div class='row'>
+        <div class='row row-link' data-href='{{ route('product.show', ['product' => $productPlanning->product->id]) }}'>
             <div class='tb col-1'>
                 {{ $productPlanning->subtotal_amount }}
             </div>
             <div class='tb col-1'>
-                @if ($productPlanning->product->image)
-                    <image src='{{ asset($productPlanning->product->image->path) }}'
-                        style='width:50px;height:50px; margin: 5px'></a>
-                    @else
-                        <image src='{{ asset('images/products.png') }}' style='width:50px;height:50px; margin: 5px'></a>
-                @endif
+                <img src='{{ $productPlanning->product->image ? asset($productPlanning->product->image->path) : asset('images/products.png') }}'
+                    style='width:50px;height:50px; margin: 5px'>
             </div>
             <div class='tb col-5 justify-content-start'>
-                <button class='button-round'>
-                    <a href=' {{ route('product.show', ['product' => $productPlanning->product->id]) }}'>
-                        <i class='fa fa-eye' style='color:white'></i>
-                    </a>
-                </button>
                 {{ $productPlanning->product->name }}
             </div>
             <div class='tb col-1'>
@@ -261,18 +236,22 @@
     @endforeach
 
     <div class='row'>
-        <div class='tb tb-header col-11 justify-content-end'>
+        <div class='tb tb-header col-8 col-md-11 justify-content-end'>
             TOTAL:
         </div>
-        <div class='tb tb-header col-1 justify-content-end'>
+        <div class='tb tb-header col-4 col-md-1 justify-content-end'>
             {{ formatCurrencyReal($planning->total_price) }}
         </div>
+    </div>
 
-        <div class='row mt-5'>
-            <label class='labels' for=''>
-                PROJEÇÃO MENSAL
-            </label>
-        </div>
+    <div class='row mt-5'>
+        <label class='labels' for=''>
+            PROJEÇÃO MENSAL
+        </label>
+    </div>
+    {{-- tabela numérica larga: no celular rola na horizontal em vez de espremer as colunas --}}
+    <div class='overflow-x-auto'>
+        <div style='min-width: 760px'>
         <div class='row table-header mt-3 mb-3'>
             <div class='col-1' style="font-size: 12px">
                 MÊS
@@ -376,6 +355,8 @@
                 {{ formatCurrencyReal($months['totalAccumulatedIncome']) }}
             </div>
         </div>
+        </div>
+    </div>
 
         <div class='container mt-5 mb-5 pb-4'
             style='
@@ -398,40 +379,39 @@
                 </div>
             </div>
             <div class="row">
-                <div class="col-5">
+                <div class="col-7 col-md-5">
                     <span style='font-weight: 600; color: #4863A0'>
                         AGRESSIVO
                     </span>
                     (taxa de desconto de 30%):
                 </div>
-                <div class="col-3" style="font-weight: 600; color: #4863A0">
+                <div class="col-5 col-md-3" style="font-weight: 600; color: #4863A0">
                     {{ formatCurrencyReal($valuation30) }}
                 </div>
             </div>
             <div class="row">
-                <div class="col-5">
+                <div class="col-7 col-md-5">
                     <span style="font-weight: 600">
                         MODERADO
                     </span>
                     (taxa de desconto de 40%):
                 </div>
-                <div class="col-3" style="font-weight: 600">
+                <div class="col-5 col-md-3" style="font-weight: 600">
                     {{ formatCurrencyReal($valuation40) }}
                 </div>
             </div>
             <div class="row">
-                <div class="col-5">
+                <div class="col-7 col-md-5">
                     <span style='font-weight: 600; color: red'>
                         CONSERVADOR
                     </span>
                     (taxa de desconto de 50%):
                 </div>
-                <div class="col-3" style="font-weight: 600; color: red">
+                <div class="col-5 col-md-3" style="font-weight: 600; color: red">
                     {{ formatCurrencyReal($valuation50) }}
                 </div>
             </div>
         </div>
-    </div>
 
 @endsection
 

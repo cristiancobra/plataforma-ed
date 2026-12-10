@@ -51,7 +51,7 @@
     <!--cabeçalho de faturas-->
 
     <div class="row" id="invoices-header">
-        <div class='col-10'>
+        <div class='col-12 col-md-10'>
             <x-table.header :background-color="$principalColor" class="mt-3 mb-3" :columns="[
                 ['label' => '#', 'class' => 'col-1'],
                 ['label' => 'FATURA', 'class' => 'col-4', 'mobile' => 'title'],
@@ -67,7 +67,7 @@
 
         @foreach ($invoices as $invoice)
             <div class="row">
-                <div class='col-10'>
+                <div class='col-12 col-md-10'>
                     <div class='row row-link border-bottom py-2 align-items-center'
                         data-href="{{ route('invoice.show', ['invoice' => $invoice]) }}">
                         <div class='col-1 fw-bold'>{{ $counterInvoices }}</div>
@@ -81,7 +81,7 @@
                         </div>
                     </div>
                 </div>
-                <div class='col-2 d-flex justify-content-center align-items-center gap-1'>
+                <div class='col-12 col-md-2 py-2 py-md-0 d-flex justify-content-center align-items-center gap-1'>
                     @if ($invoice->balance == $invoice->totalPrice)
                         <x-buttons.icon icon="fa fa-bell" title="Cobrar" :href="route('task.create')" :principalColor="$principalColor" />
                     @else
@@ -217,7 +217,7 @@
                 @foreach ($invoice->transactions as $transaction)
                     @if ($transaction->trash != 1)
                         <div class="row">
-                            <div class='offset-1 col-9'>
+                            <div class='col-12 offset-md-1 col-md-9'>
                                 <div class='row table2 position-relative'
                                     style='
                          color: {{ $principalColor }};
@@ -227,7 +227,7 @@
                                         href="{{ route('transaction.show', ['transaction' => $transaction]) }}"
                                         style="color:white">
                                     </a>
-                                    <div class='cel col-1 justify-content-start'
+                                    <div class='cel col-3 col-md-1 justify-content-start'
                                         style="font-size: 26px;font-weight: 600">
                                         {{ $counterTransactions++ }}
                                         <i class="fas fa-coins"
@@ -239,16 +239,16 @@
                                '>
                                         </i>
                                     </div>
-                                    <div class='cel col-2'>
+                                    <div class='cel col-3 col-md-2'>
                                         {{ date('d/m/Y', strtotime($transaction->pay_day)) }}
                                     </div>
-                                    <div class='cel col-5 justify-content-start'>
+                                    <div class='cel col-6 col-md-5 justify-content-start'>
                                         {{ optional($transaction->user->contact ?? null)->name }}
                                     </div>
-                                    <div class='cel col-2 justify-content-start'>
+                                    <div class='cel col-6 col-md-2 justify-content-start'>
                                         {{ optional($transaction->bankAccount)->name }}
                                     </div>
-                                    <div class='cel col-2 justify-content-end'>
+                                    <div class='cel col-6 col-md-2 justify-content-end'>
                                         {{ formatCurrencyReal($transaction->value) }}
                                     </div>
                                 </div>
@@ -268,13 +268,19 @@
 
 
 
+    @if (count($deletedInvoices))
     <!--cabeçalho de faturas APAGADAS-->
 
-    <div class="" id="invoices">
-        <div class='row table-header mt-5 mb-3' style="background-color: {{ $complementaryColor }}">
-            <div class='col d-flex justify-content-start'>
-                FATURAS APAGADAS DESTA PROPOSTA
-            </div>
+    <div class="row" id="deleted-invoices-header">
+        <div class='col-12 col-md-10'>
+            <p class="fw-bold mt-5 mb-0" style="color: {{ $complementaryColor }}">FATURAS APAGADAS DESTA PROPOSTA</p>
+            <x-table.header :background-color="$complementaryColor" class="mt-2 mb-3" :columns="[
+                ['label' => '', 'class' => 'col-1', 'mobile' => 'hide'],
+                ['label' => 'FATURA', 'class' => 'col-4', 'mobile' => 'title'],
+                ['label' => 'VENCIMENTO', 'class' => 'col-2'],
+                ['label' => 'VALOR', 'class' => 'col-2'],
+                ['label' => 'SALDO', 'class' => 'col-2'],
+            ]" />
         </div>
     </div>
 
@@ -283,12 +289,10 @@
     <!--linhas de  faturas APAGADAS -->
 
     <div class="" id="deleted-invoices">
-        @php
-            $counterInvoices = 1;
-        @endphp
+        {{-- $counterInvoices continua da lista de cima, para os ids paymentsRow_N não se repetirem --}}
         @foreach ($deletedInvoices as $deletedInvoice)
             <div class="row">
-                <div class='col-10'>
+                <div class='col-12 col-md-10'>
                     <div class='row row-link border-bottom py-2 align-items-center'
                         data-href="{{ route('invoice.show', ['invoice' => $deletedInvoice]) }}">
                         <div class='col-1 fw-bold'></div>
@@ -302,7 +306,7 @@
                         </div>
                     </div>
                 </div>
-                <div class='col-2 d-flex justify-content-center'>
+                <div class='col-12 col-md-2 py-2 py-md-0 d-flex justify-content-center align-items-center'>
                     <x-buttons.trash :object="$deletedInvoice" model="invoice" />
                 </div>
             </div>
@@ -316,7 +320,7 @@
                 @foreach ($deletedInvoice->transactions as $transaction)
                     @if ($transaction->trash != 1)
                         <div class="row">
-                            <div class='offset-1 col-9'>
+                            <div class='col-12 offset-md-1 col-md-9'>
                                 <div class='row table2 position-relative'
                                     style='
                          color: {{ $principalColor }};
@@ -326,7 +330,7 @@
                                         href="{{ route('transaction.show', ['transaction' => $transaction]) }}"
                                         style="color:white">
                                     </a>
-                                    <div class='cel col-1 justify-content-start'
+                                    <div class='cel col-3 col-md-1 justify-content-start'
                                         style="font-size: 26px;font-weight: 600;color: {{ $complementaryColor }}">
                                         {{ $counterTransactions++ }}
                                         <i class="fas fa-coins"
@@ -339,16 +343,16 @@
                                '>
                                         </i>
                                     </div>
-                                    <div class='cel col-2'>
+                                    <div class='cel col-3 col-md-2'>
                                         {{ date('d/m/Y', strtotime($transaction->pay_day)) }}
                                     </div>
-                                    <div class='cel col-5 justify-content-start'>
+                                    <div class='cel col-6 col-md-5 justify-content-start'>
                                         {{ optional($transaction->user->contact ?? null)->name }}
                                     </div>
-                                    <div class='cel col-2 justify-content-start'>
+                                    <div class='cel col-6 col-md-2 justify-content-start'>
                                         {{ optional($transaction->bankAccount)->name }}
                                     </div>
-                                    <div class='cel col-2 justify-content-end'>
+                                    <div class='cel col-6 col-md-2 justify-content-end'>
                                         {{ formatCurrencyReal($transaction->value) }}
                                     </div>
                                 </div>
@@ -361,6 +365,7 @@
             <!--fim de transações-->
         @endforeach
     </div>
+    @endif
 
 </x-show.section>
 

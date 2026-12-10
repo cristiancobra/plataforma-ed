@@ -779,6 +779,13 @@ td {
         font-weight: 700;
     }
 
+    /* célula de largura total no card (ex.: descrição do produto na proposta) */
+    .row.mlist-card > .mlist-full {
+        flex-basis: 100% !important;
+        width: 100% !important;
+        max-width: 100% !important;
+    }
+
     .row.mlist-card > .mlist-hide {
         display: none !important;
     }

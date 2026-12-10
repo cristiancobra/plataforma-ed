@@ -217,114 +217,74 @@
             </a>
         </x-slot:actions>
 
-        <div class='row table-header mt-3' style="background-color: {{ $principalColor }}">
-            <div class='col-1'>
-            </div>
-            <div class='col-3'>
-                NOME
-            </div>
-            <div class='col-1'>
-                PRAZO
-            </div>
-            <div class='col-2'>
-                IMPOSTO
-            </div>
-            <div class='col-1'>
-                QTDE
-            </div>
-            <div class='col-2'>
-                PREÇO UNITÁRIO
-            </div>
-            <div class='col-2'>
-                PREÇO TOTAL
-            </div>
-        </div>
+        <x-table.header :background-color="$principalColor" class="mt-3" :columns="[
+            ['label' => '', 'class' => 'col-1'],
+            ['label' => 'NOME', 'class' => 'col-3', 'mobile' => 'title'],
+            ['label' => 'PRAZO', 'class' => 'col-1'],
+            ['label' => 'IMPOSTO', 'class' => 'col-2'],
+            ['label' => 'QTDE', 'class' => 'col-1'],
+            ['label' => 'PREÇO UNITÁRIO', 'class' => 'col-2'],
+            ['label' => 'PREÇO TOTAL', 'class' => 'col-2'],
+            {{-- coluna da descrição: sem título; na linha ocupa a largura toda (col-12 / mlist-full) --}}
+            ['label' => '', 'class' => 'd-none'],
+        ]" />
 
         @foreach ($productProposals as $productProposal)
-            <div class='row table2 position-relative'
-                style='
-         color: {{ $principalColor }};
-         border-left-color: {{ $complementaryColor }}
-         '>
-                <a class='stretched-link'
-                    href='{{ route('product.show', [
-                        'product' => $productProposal->product,
-                        'variation' => $type,
-                    ]) }}'>
-                </a>
-                <div class="row">
-                    <div class='cel col-1'>
-                        <img src='{{ $productProposal->product->image_url }}' alt='{{ $productProposal->product->name }}'
-                            style='width:50px;height:50px;object-fit:cover;border-radius:6px;margin:5px'>
-                    </div>
-                    <div class='cel col-3 justify-content-start' style="font-weight: 600">
-                        {{ $productProposal->product->name }}
-                    </div>
-                    <div class='cel col-1'>
-                        {{ $productProposal->subtotalDeadline }} dia(s)
-                    </div>
-                    <div class='cel col-2'>
-                        {{ number_format($productProposal->subtotalTax_rate, 2, ',', '.') }}
-                    </div>
-                    <div class='cel col-1 justify-content-center' style="font-weight: 600">
-                        {{ $productProposal->amount }}
-                    </div>
-                    <div class='cel col-2 justify-content-end pt-3'>
-                        @if ($productProposal->price < 0)
-                            <p style='color:red'>
-                                {{ formatCurrencyReal($productProposal->price) }}
-                            </p>
-                        @else
-                            <p style='text-align: right'>
-                                {{ formatCurrencyReal($productProposal->price) }}
-                            </p>
-                        @endif
-                    </div>
-                    <div class='cel col-2 justify-content-end pt-3'>
-                        @if ($productProposal->subtotalPrice < 0)
-                            <p style='color:red'>
-                                {{ formatCurrencyReal($productProposal->subtotalPrice) }}
-                            </p>
-                        @else
-                            <p style='text-align: right'>
-                                {{ formatCurrencyReal($productProposal->subtotalPrice) }}
-                            </p>
-                        @endif
-                    </div>
+            <div class='row row-link table2 position-relative'
+                data-href='{{ route('product.show', ['product' => $productProposal->product, 'variation' => $type]) }}'
+                style='color: {{ $principalColor }}; border-left-color: {{ $complementaryColor }}'>
+                <div class='cel col-1'>
+                    <img src='{{ $productProposal->product->image_url }}' alt='{{ $productProposal->product->name }}'
+                        style='width:50px;height:50px;object-fit:cover;border-radius:6px;margin:5px'>
                 </div>
-
-                <div class='row'>
-                    <div class='cel col-6 justify-content-start' style="font-weight: 300;display: inline">
-                        {!! html_entity_decode($productProposal->product->description) !!}
-                    </div>
+                <div class='cel col-3 justify-content-start' style="font-weight: 600">
+                    {{ $productProposal->product->name }}
+                </div>
+                <div class='cel col-1'>
+                    {{ $productProposal->subtotalDeadline }} dia(s)
+                </div>
+                <div class='cel col-2'>
+                    {{ number_format($productProposal->subtotalTax_rate, 2, ',', '.') }}
+                </div>
+                <div class='cel col-1 justify-content-center' style="font-weight: 600">
+                    {{ $productProposal->amount }}
+                </div>
+                <div class='cel col-2 justify-content-end' @if ($productProposal->price < 0) style='color:red' @endif>
+                    {{ formatCurrencyReal($productProposal->price) }}
+                </div>
+                <div class='cel col-2 justify-content-end' @if ($productProposal->subtotalPrice < 0) style='color:red' @endif>
+                    {{ formatCurrencyReal($productProposal->subtotalPrice) }}
+                </div>
+                <div class='col-12 mlist-full small fw-light overflow-x-auto pb-2'>
+                    {!! html_entity_decode($productProposal->product->description) !!}
                 </div>
             </div>
         @endforeach
 
         <div class='row mt-1'>
-            <div class='cel offset-8 col-2 table-header justify-content-end'
+            <div class='cel col-6 col-md-2 offset-md-8 table-header justify-content-end'
                 style="background-color: {{ $oppositeColor }}">
                 pontos:
             </div>
-            <div class='cel col-2 justify-content-end' style='font-weight: 600;color:{{ $principalColor }}'>
+            <div class='cel col-6 col-md-2 justify-content-end' style='font-weight: 600;color:{{ $principalColor }}'>
                 {{ $proposal->totalPoints }}
             </div>
         </div>
 
         <div class='row mt-1'>
-            <div class='cel offset-8 col-2 table-header justify-content-end'
+            <div class='cel col-6 col-md-2 offset-md-8 table-header justify-content-end'
                 style="background-color: {{ $oppositeColor }}">
                 desconto:
             </div>
-            <div class='cel col-2 justify-content-end' style='font-weight: 600;color:{{ $principalColor }}'>
+            <div class='cel col-6 col-md-2 justify-content-end' style='font-weight: 600;color:{{ $principalColor }}'>
                 {{ formatCurrencyReal(abs($proposal->discount)) }}
             </div>
         </div>
         <div class='row mt-1'>
-            <div class='cel offset-8 col-2  table-header justify-content-end'>
+            <div class='cel col-6 col-md-2 offset-md-8 table-header justify-content-end'>
                 TOTAL:
             </div>
-            <div class='cel col-2 justify-content-end' style='font-weight: 600;color:{{ $principalColor }}'>
+            <div class='cel col-6 col-md-2 justify-content-end' style='font-weight: 600;color:{{ $principalColor }}'>
                 {{ formatCurrencyReal($proposal->totalPrice) }}
             </div>
         </div>
