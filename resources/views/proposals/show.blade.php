@@ -68,90 +68,20 @@
 @endsection
 
 @section('fieldsId')
-    <div class='col-2 pe-0' style='text-align: center'>
-        <div class='show-label'>
-            ORGANIZAÇÃO
-        </div>
-        <div class='show-label'>
-            CONTATO
-        </div>
-        <div class='show-label'>
-            OPORTUNIDADE
-        </div>
-    </div>
-    <div class='col-4 ps-0' style='text-align: center'>
-        <div class='show-field-end'>
-            @if (isset($proposal->company))
-                <a href='{{ route('company.show', ['company' => $proposal->company_id]) }}'>
-                    {{ $proposal->company->name }}
-                </a>
-            @else
-                Pessoa física
-            @endif
-        </div>
-        <div class='show-field-end'>
-            @if (isset($proposal->contact->name))
-                <a href='{{ route('contact.show', ['contact' => $proposal->contact_id]) }}'>
-                    {{ $proposal->contact->name }}
-                </a>
-            @else
-                Não possui
-            @endif
-        </div>
-        <div class='show-field-end'>
-            @if (isset($proposal->opportunity))
-                <a href='{{ route('opportunity.show', ['opportunity' => $proposal->opportunity_id]) }}'>
-                    {{ $proposal->opportunity->name }}
-                </a>
-            @else
-                Não possui
-            @endif
-        </div>
-    </div>
-    <div class='col-2 pe-0' style='text-align: center'>
-        <div class='show-label'>
-            RESPONSÁVEL
-        </div>
-        <div class='show-label'>
-            IDENTIFICADOR
-        </div>
-        <div class='show-label'>
-            CONTRATO
-        </div>
-        <div class='show-label'>
-            PARCELAMENTO
-        </div>
-    </div>
-    <div class='col-4 ps-0' style='text-align: center'>
-        <div class='show-field-end'>
-            @if (isset($proposal->user->contact->name))
-                {{ $proposal->user->contact->name }}
-            @else
-                foi excluído
-            @endif
-        </div>
-        <div class='show-field-end'>
-            {{ $proposal->identifier }}
-        </div>
-        <div class='show-field-end'>
-            @if (!isset($proposal->contract_id) or $proposal->contract_id == 0)
-                Sem contrato
-            @else
-                <a href='{{ route('contract.show', ['contract' => $proposal->contract_id]) }}'>
-                    {{ $proposal->contract->name }}
-                </a>
-            @endif
-        </div>
-        <div class='show-field-end'>
-            <a href="{{ route('proposal.editInstallment', ['proposal' => $proposal]) }}">
-                @if ($proposal->installment > 1)
-                    {{ $proposal->installment }} vezes
-                @else
-                    À vista
-                @endif
-            </a>
-        </div>
-    </div>
+    <x-show.field-grid :items="[
+        ['label' => 'ORGANIZAÇÃO', 'value' => $proposal->company->name ?? 'Pessoa física',
+            'href' => isset($proposal->company) ? route('company.show', ['company' => $proposal->company_id]) : null],
+        ['label' => 'RESPONSÁVEL', 'value' => $proposal->user->contact->name ?? 'foi excluído'],
+        ['label' => 'CONTATO', 'value' => $proposal->contact->name ?? 'Não possui',
+            'href' => isset($proposal->contact->name) ? route('contact.show', ['contact' => $proposal->contact_id]) : null],
+        ['label' => 'IDENTIFICADOR', 'value' => $proposal->identifier],
+        ['label' => 'OPORTUNIDADE', 'value' => $proposal->opportunity->name ?? 'Não possui',
+            'href' => isset($proposal->opportunity) ? route('opportunity.show', ['opportunity' => $proposal->opportunity_id]) : null],
+        ['label' => 'CONTRATO', 'value' => empty($proposal->contract_id) ? 'Sem contrato' : ($proposal->contract->name ?? 'Sem contrato'),
+            'href' => empty($proposal->contract_id) ? null : route('contract.show', ['contract' => $proposal->contract_id])],
+        ['label' => 'PARCELAMENTO', 'value' => $proposal->installment > 1 ? $proposal->installment . ' vezes' : 'À vista',
+            'href' => route('proposal.editInstallment', ['proposal' => $proposal])],
+    ]" />
 @endsection
 
 

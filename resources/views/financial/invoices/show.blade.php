@@ -34,117 +34,27 @@
 
 
 @section('fieldsId')
-    <div class='col-lg-2 col-xs-6 pe-0' style='text-align: center'>
-        <div class='show-label'>
-            ORGANIZAÇÃO
-        </div>
-        <div class='show-label'>
-            CONTATO
-        </div>
-        @if (isset($invoice->proposal->opportunity))
-            <div class='show-label'>
-                OPORTUNIDADE
-            </div>
-        @endif
-        <div class='show-label'>
-            @if ($variation == 'débito')
-                DESPESA
-            @else
-                PROPOSTA
-            @endif
-        </div>
-        <div class='show-label'>
-            SALDO
-        </div>
-    </div>
-    <div class='col-lg-4 col-xs-6 ps-0' style='text-align: center'>
-        <div class='show-field-end'>
-            @if (isset($invoice->proposal->company))
-                {{ $invoice->proposal->company->name }}
-            @else
-                Pessoa física
-            @endif
-        </div>
-        <div class='show-field-end'>
-            @if (isset($invoice->contact->name))
-                {{ $invoice->contact->name }}
-            @else
-                Não possui
-            @endif
-        </div>
-        @if (isset($invoice->proposal->opportunity))
-            <div class='show-field-end'>
-                <a href='{{ route('opportunity.show', ['opportunity' => $invoice->proposal->opportunity]) }}'>
-                    {{ $invoice->proposal->opportunity->name }}
-                </a>
-            </div>
-        @endif
-        @if (isset($invoice->proposal))
-            <a href='{{ route('proposal.show', ['proposal' => $invoice->proposal_id]) }}'>
-                <div class='show-field-end'>
-                    {{ $invoice->proposal->name }}
-                </div>
-            </a>
-        @else
-            <div class='show-field-end'>
-                Não possui
-            </div>
-        @endif
-        @if ($invoice->totalBalance < 0)
-            <div class='show-field-end'>
-                {{ $invoice->totalBalance }}
-            </div>
-        @else
-            <div class='show-field-end'>
-                0,00
-            </div>
-        @endif
-    </div>
-
-    <div class='col-lg-2 col-xs-6 pe-0' style='text-align: center'>
-        <div class='show-label'>
-            RESPONSÁVEL
-        </div>
-        <div class='show-label'>
-            IDENTIFICADOR
-        </div>
-        <div class='show-label'>
-            CONTRATO
-        </div>
-        <div class='show-label'>
-            PARCELA
-        </div>
-        <div class='show-label'>
-            VALOR
-        </div>
-    </div>
-    <div class='col-lg-4 col-xs-6 ps-0' style='text-align: center'>
-        <div class='show-field-end'>
-            {{ $invoice->user->contact->name }}
-        </div>
-        <div class='show-field-end'>
-            {{ $invoice->identifier }}
-        </div>
-        <div class='show-field-end'>
-            @if (!isset($invoice->contract_id) or $invoice->contract_id == 0)
-                Sem contrato
-            @else
-                <a href='{{ route('contract.show', ['contract' => $invoice->contract_id]) }}'>
-                    <span class='fields'>{{ $invoice->contract->name }}</span>
-
-                </a>
-            @endif
-        </div>
-        <div class='show-field-end'>
-            {{ $invoice->number_installment }}
-            @if ($invoice->proposal)
-                de {{ $invoice->proposal->installment }}
-            @endif
-        </div>
-        <div class='show-field-end'>
-            {{ $invoice->totalPrice }}
-        </div>
-    @endsection
+    @php
+        $invoiceItems = [
+            ['label' => 'ORGANIZAÇÃO', 'value' => $invoice->proposal->company->name ?? 'Pessoa física'],
+            ['label' => 'RESPONSÁVEL', 'value' => $invoice->user->contact->name ?? 'foi excluído'],
+            ['label' => 'CONTATO', 'value' => $invoice->contact->name ?? 'Não possui'],
+            ['label' => 'IDENTIFICADOR', 'value' => $invoice->identifier],
+        ];
+        if (isset($invoice->proposal->opportunity)) {
+            $invoiceItems[] = ['label' => 'OPORTUNIDADE', 'value' => $invoice->proposal->opportunity->name,
+                'href' => route('opportunity.show', ['opportunity' => $invoice->proposal->opportunity])];
+        }
+        $invoiceItems[] = ['label' => 'CONTRATO', 'value' => empty($invoice->contract_id) ? 'Sem contrato' : ($invoice->contract->name ?? 'Sem contrato'),
+            'href' => empty($invoice->contract_id) ? null : route('contract.show', ['contract' => $invoice->contract_id])];
+        $invoiceItems[] = ['label' => $variation == 'débito' ? 'DESPESA' : 'PROPOSTA', 'value' => $invoice->proposal->name ?? 'Não possui',
+            'href' => isset($invoice->proposal) ? route('proposal.show', ['proposal' => $invoice->proposal_id]) : null];
+        $invoiceItems[] = ['label' => 'PARCELA', 'value' => $invoice->number_installment . ($invoice->proposal ? ' de ' . $invoice->proposal->installment : '')];
+        $invoiceItems[] = ['label' => 'SALDO', 'value' => $invoice->totalBalance < 0 ? $invoice->totalBalance : '0,00'];
+        $invoiceItems[] = ['label' => 'VALOR', 'value' => $invoice->totalPrice];
+    @endphp
+    <x-show.field-grid :items="$invoiceItems" />
+@endsection
 
     @section('description')
         {!! html_entity_decode($invoice->description) !!}

@@ -28,59 +28,14 @@
 
 
 @section('fieldsId')
-    <div class='col-2 pe-0' style='text-align: center'>
-        <div class='show-label'>
-            ORGANIZAÇÃO
-        </div>
-        <div class='show-label'>
-            CONTATO
-        </div>
-    </div>
-    <div class='col-4 ps-0' style='text-align: center'>
-        @if (empty($companyName))
-            <div class='show-field-end'>
-                Pessoa física
-            </div>
-        @else
-            <a href='{{ route('company.show', ['company' => $opportunity->company]) }}'>
-                <div class='show-field-end'>
-                    {{ $companyName }}
-                </div>
-            </a>
-        @endif
-
-        @if ($opportunity->contact)
-            <a href='{{ route('contact.show', ['contact' => $opportunity->contact]) }}'>
-                <div class='show-field-end'>
-                    {{ $opportunity->contact->name }}
-                </div>
-            </a>
-        @else
-            <div class='show-field-end'>
-                Não possui
-            </div>
-        @endif
-
-    </div>
-
-    <div class='col-2 pe-0' style='text-align: center'>
-        <div class='show-label'>
-            RESPONSÁVEL
-        </div>
-    </div>
-    <div class='col-4 ps-0' style='text-align: center'>
-        @if (isset($opportunity->user->contact->name))
-            <a href='{{ route('user.show', ['user' => $opportunity->user]) }}'>
-                <div class='show-field-end'>
-                    {{ $opportunity->user->contact->name }}
-                </div>
-            </a>
-        @else
-            <div class='show-field-end'>
-                foi excluído
-            </div>
-        @endif
-    </div>
+    <x-show.field-grid :items="[
+        ['label' => 'ORGANIZAÇÃO', 'value' => $companyName ?: 'Pessoa física',
+            'href' => empty($companyName) ? null : route('company.show', ['company' => $opportunity->company])],
+        ['label' => 'RESPONSÁVEL', 'value' => $opportunity->user->contact->name ?? 'foi excluído',
+            'href' => isset($opportunity->user->contact->name) ? route('user.show', ['user' => $opportunity->user]) : null],
+        ['label' => 'CONTATO', 'value' => $opportunity->contact->name ?? 'Não possui',
+            'href' => $opportunity->contact ? route('contact.show', ['contact' => $opportunity->contact]) : null],
+    ]" />
 @endsection
 
 @section('date_start')

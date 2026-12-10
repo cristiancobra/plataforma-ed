@@ -2327,6 +2327,22 @@ box-shadow: rgba(0, 0, 0, 0.15) 6.95px 6.95px 12.6px;
     margin-left: 10px;
     width: 100%;
 }
+/* telas de detalhe no celular: círculos de data menores para caberem os três lado a lado */
+@media (max-width: 767.98px) {
+    .circle-date-start,
+    .circle-date-due,
+    .circle-date-conclusion {
+        width: 88px;
+        height: 88px;
+        padding: 30px 2px;
+        font-size: 13px;
+    }
+
+    .show-dates .labels {
+        font-size: 11px;
+    }
+}
+
 /*
 To change this license header, choose License Headers in Project Properties.
 To change this template file, choose Tools | Templates

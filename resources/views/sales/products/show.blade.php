@@ -45,135 +45,46 @@
 
 
 @section('fieldsId')
-    <div class='col-lg-4 col-xs-6' style='text-align: center'>
+    @php
+        // linhas rótulo / explicação / valor; 'gap' abre um espaço antes do grupo (como no layout antigo)
+        $productRows = [
+            ['label' => 'PREÇO', 'hint' => $variation == 'despesa' ? 'valor de compra' : 'valor de venda',
+                'value' => formatCurrencyReal($product->price), 'red' => $variation == 'despesa'],
+            ['label' => 'LOJA', 'hint' => 'disponibilizar na loja virtual', 'value' => $product->shop == 1 ? 'Sim' : 'Não'],
+        ];
+        if ($product->category != 'serviço') {
+            $productRows[] = ['label' => 'ESTOQUE', 'hint' => 'situação atual', 'value' => $product->stock];
+        }
+        $productRows[] = ['label' => 'PRODUÇÃO', 'hint' => 'em horas', 'value' => $product->work_hours ?: 'não informado', 'gap' => true];
+        if ($product->category == 'serviço') {
+            $productRows[] = ['label' => 'PONTOS FUNCIONAIS', 'hint' => 'pontos para cada função de projeto', 'value' => $product->points ?: 0];
+        }
+        $productRows[] = ['label' => 'PRAZO DE ENTREGA', 'hint' => 'estimativa', 'value' => $product->due_date ?: 'não informado'];
+        if ($variation == 'despesa') {
+            $productRows[] = ['label' => 'GRUPO', 'hint' => 'classificação para gerar relatório', 'value' => $product->group, 'gap' => true];
+        }
+    @endphp
+    <div class='col-12 col-lg-4 mb-4 mb-lg-0' style='text-align: center'>
         <div class='product-image'>
-            @if ($product->image)
-                <image src='{{ asset($product->image->path) }}' width='100%' heigh='100%'>
-                @else
-                    <image src='{{ asset('images/products.png') }}' width='100%' heigh='100%'>
-            @endif
+            <img src='{{ $product->image ? asset($product->image->path) : asset('images/products.png') }}' width='100%'>
         </div>
         @if ($product->cnae)
-            <br>
-            <div class='show-label text-center col-12'>
+            <div class='show-label justify-content-center mt-3'>
                 CNAE: {{ $product->cnae }}
             </div>
         @endif
     </div>
-    <div class='col-lg-3 col-xs-6' style='text-align: center'>
-        <div class='show-label'>
-            PREÇO
-        </div>
-        <div class='show-label'>
-            LOJA
-        </div>
-        @if ($product->category != 'serviço')
-            <div class='show-label'>
-                ESTOQUE
+    <div class='col-12 col-lg-8'>
+        @foreach ($productRows as $row)
+            <div class='row g-0 align-items-stretch {{ !empty($row['gap']) ? 'mt-4' : '' }}'>
+                <div class='col-5 col-md-4 show-label'>{{ $row['label'] }}</div>
+                {{-- explicação do campo: só no tablet/desktop --}}
+                <div class='d-none d-md-block col-md-4 show-field-start'>{{ $row['hint'] }}</div>
+                <div class='col-7 col-md-4 show-field-end text-end' @if (!empty($row['red'])) style='color:red' @endif>
+                    {{ $row['value'] }}
+                </div>
             </div>
-        @endif
-        <div class='show-label mt-5'>
-            PRODUÇÃO
-        </div>
-        @if ($product->category == 'serviço')
-            <div class='show-label'>
-                PONTOS FUNCIONAIS
-            </div>
-        @endif
-        <div class='show-label'>
-            PRAZO DE ENTREGA
-        </div>
-        @if ($variation == 'despesa')
-            <div class='show-label mt-5'>
-                GRUPO
-            </div>
-        @endif
-    </div>
-    <div class='col-lg-3 col-xs-6' style='text-align: center'>
-        <div class='show-field-start'>
-            @if ($variation == 'despesa')
-                valor de compra
-            @else
-                valor de venda
-            @endif
-        </div>
-        <div class='show-field-start'>
-            disponibilizar na loja virtual
-        </div>
-        @if ($product->category != 'serviço')
-            <div class='show-field-start'>
-                situação atual
-            </div>
-        @endif
-        <div class='show-field-start mt-5'>
-            em horas
-        </div>
-        @if ($product->category == 'serviço')
-            <div class='show-field-start'>
-                pontos para cada função de projeto
-            </div>
-        @endif
-        <div class='show-field-start'>
-            estimativa
-        </div>
-        @if ($variation == 'despesa')
-            <div class='show-field-start mt-5'>
-                classificação para gerar relatório
-            </div>
-        @endif
-    </div>
-    <div class='col-lg-2 col-xs-6' style='text-align: center'>
-        @if ($variation == 'despesa')
-            <div class='show-field-end text-end' style='color:red'>
-                {{ formatCurrencyReal($product->price) }}
-            </div>
-        @else
-            <div class='show-field-end text-end'>
-                {{ formatCurrencyReal($product->price) }}
-            </div>
-        @endif
-
-        <div class='show-field-end text-end'>
-            @if ($product->shop == 1)
-                Sim
-            @else
-                Não
-            @endif
-        </div>
-
-        @if ($product->category != 'serviço')
-            <div class='show-field-end text-end'>
-                {{ $product->stock }}
-            </div>
-        @endif
-        <div class='show-field-end text-end mt-5'>
-            @if ($product->work_hours)
-                {{ $product->work_hours }}
-            @else
-                não informado
-            @endif
-        </div>
-        @if ($product->category == 'serviço')
-            <div class='show-field-end text-end'>
-                @if ($product->points)
-                    {{ $product->points }}
-                @else
-                    0
-                @endif
-            </div>
-        @endif
-        <div class='show-field-end text-end'>
-            @if ($product->due_date)
-                {{ $product->due_date }}
-            @else
-                não informado
-            @endif
-        </div>
-        @if ($variation == 'despesa')
-            <div class='show-field-end text-end mt-5'>
-                {{ $product->group }}
-            </div>
-        @endif
+        @endforeach
     </div>
 @endsection
 

@@ -48,99 +48,24 @@
 
 
 @section('fieldsId')
-    <div class='col-2 pe-0' style='text-align: center'>
-        <div class='show-label'>
-            ORGANIZAÇÃO
-        </div>
-        <div class='show-label'>
-            OPORTUNIDADE
-        </div>
-        <div class='show-label'>
-            FATURA
-        </div>
-        <div class='show-label'>
-            @if ($type == 'débito')
-                DESPESA
-            @else
-                PROPOSTA
-            @endif
-        </div>
-    </div>
-    <div class='col-4 ps-0' style='text-align: center'>
-        @if (isset($transaction->invoice->proposal->company->name))
-            <a href='{{ route('company.show', ['company' => $transaction->invoice->proposal->company_id]) }}'>
-                <div class='show-field-end'>
-                    {{ $transaction->invoice->proposal->company->name }}
-                </div>
-            </a>
-        @else
-            <div class='show-field-end'>
-                Pessoa física
-            </div>
-        @endif
-
-        @if (isset($transaction->invoice->proposal->opportunity->name))
-            <a href='{{ route('opportunity.show', ['opportunity' => $transaction->invoice->proposal->opportunity_id]) }}'>
-                <div class='show-field-end'>
-                    {{ $transaction->invoice->proposal->opportunity->name }}
-                </div>
-            </a>
-        @else
-            <div class='show-field-end'>
-                Não possui
-            </div>
-        @endif
-
-        @if (isset($transaction->invoice))
-            <a href='{{ route('invoice.show', ['invoice' => $transaction->invoice_id]) }}'>
-                <div class='show-field-end'>
-                    {{ $transaction->invoice->identifier }}
-                </div>
-            </a>
-        @else
-            <div class='show-field-end'>
-                Não possui
-            </div>
-        @endif
-
-        @if (isset($transaction->invoice->proposal))
-            <a href='{{ route('proposal.show', ['proposal' => $transaction->invoice->proposal_id]) }}'>
-                <div class='show-field-end'>
-                    {{ $transaction->invoice->proposal->name }}
-                </div>
-            </a>
-        @else
-            <div class='show-field-end'>
-                Não possui
-            </div>
-        @endif
-    </div>
-    <div class='col-2 pe-0' style='text-align: center'>
-        <div class='show-label'>
-            RESPONSÁVEL
-        </div>
-        <div class='show-label'>
-            CONTA
-        </div>
-        <div class='show-label'>
-            MÉTODO
-        </div>
-    </div>
-    <div class='col-4 ps-0' style='text-align: center'>
-        <a href='{{ route('user.show', ['user' => $transaction->user_id]) }}'>
-        </a>
-        <div class='show-field-end'>
-            {{ $transaction->user->contact->name }}
-        </div>
-        <a href='{{ route('bankAccount.show', ['bankAccount' => $transaction->bank_account_id]) }}'>
-            <div class='show-field-end'>
-                {{ $transaction->bankAccount->name }}
-            </div>
-        </a>
-        <div class='show-field-end'>
-            {{ $transaction->payment_method }}
-        </div>
-    </div>
+    @php
+        $txProposal = $transaction->invoice->proposal ?? null;
+    @endphp
+    <x-show.field-grid :items="[
+        ['label' => 'ORGANIZAÇÃO', 'value' => $txProposal->company->name ?? 'Pessoa física',
+            'href' => isset($txProposal->company->name) ? route('company.show', ['company' => $txProposal->company_id]) : null],
+        ['label' => 'RESPONSÁVEL', 'value' => $transaction->user->contact->name ?? 'foi excluído',
+            'href' => isset($transaction->user->contact->name) ? route('user.show', ['user' => $transaction->user_id]) : null],
+        ['label' => 'OPORTUNIDADE', 'value' => $txProposal->opportunity->name ?? 'Não possui',
+            'href' => isset($txProposal->opportunity->name) ? route('opportunity.show', ['opportunity' => $txProposal->opportunity_id]) : null],
+        ['label' => 'CONTA', 'value' => $transaction->bankAccount->name ?? 'conta excluída',
+            'href' => $transaction->bankAccount ? route('bankAccount.show', ['bankAccount' => $transaction->bank_account_id]) : null],
+        ['label' => 'FATURA', 'value' => $transaction->invoice->identifier ?? 'Não possui',
+            'href' => isset($transaction->invoice) ? route('invoice.show', ['invoice' => $transaction->invoice_id]) : null],
+        ['label' => 'MÉTODO', 'value' => $transaction->payment_method],
+        ['label' => $type == 'débito' ? 'DESPESA' : 'PROPOSTA', 'value' => $txProposal->name ?? 'Não possui',
+            'href' => $txProposal ? route('proposal.show', ['proposal' => $transaction->invoice->proposal_id]) : null],
+    ]" />
 @endsection
 
 @section('main')

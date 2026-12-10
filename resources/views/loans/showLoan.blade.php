@@ -54,10 +54,10 @@
 @section('fieldsId')
 
     <div class="row g-0 mb-3">
-        <div class="col-2 text-white text-center py-2" style="background-color: {{ $principalColor }}">
+        <div class="col-4 col-md-2 text-white text-center py-2" style="background-color: {{ $principalColor }}">
             EMPRESTADOR
         </div>
-        <div class="col-4 border border-start-0 text-center py-2">
+        <div class="col-8 col-md-4 border border-start-0 text-center py-2">
             @if ($loan->lender && $loan->lender->contact)
                 <a href="{{ route('user.show', $loan->lender->id) }}" class="text-decoration-none">
                     {{ $loan->lender->contact->name }}
@@ -66,10 +66,10 @@
                 {{ $loan->lender->name ?? '-' }}
             @endif
         </div>
-        <div class="col-2 text-white text-center py-2" style="background-color: {{ $principalColor }}">
+        <div class="col-4 col-md-2 text-white text-center py-2" style="background-color: {{ $principalColor }}">
             DEVEDOR
         </div>
-        <div class="col-4 border border-start-0 text-center py-2">
+        <div class="col-8 col-md-4 border border-start-0 text-center py-2">
             @if ($loan->borrower_user_id && $loan->borrowerUser)
                 <a href="{{ route('user.show', $loan->borrowerUser->id) }}" class="text-decoration-none">
                     {{ $loan->borrowerUser->contact->name ?? $loan->borrowerUser->name }}
@@ -85,35 +85,35 @@
     </div>
 
     <div class="row g-0 mb-3">
-        <div class="col-2 text-white text-center py-2" style="background-color: {{ $principalColor }}">
+        <div class="col-4 col-md-2 text-white text-center py-2" style="background-color: {{ $principalColor }}">
             TIPO DEVEDOR
         </div>
-        <div class="col-4 border border-start-0 text-center py-2">
+        <div class="col-8 col-md-4 border border-start-0 text-center py-2">
             @if ($loan->getBorrowerType() === 'user')
                 <span class="">Usuário Interno</span>
             @else
                 <span class="">Contato Externo</span>
             @endif
         </div>
-        <div class="col-2 text-white text-center py-2" style="background-color: {{ $principalColor }}">
+        <div class="col-4 col-md-2 text-white text-center py-2" style="background-color: {{ $principalColor }}">
             DESTINO
         </div>
-        <div class="col-4 border border-start-0 text-center py-2">
+        <div class="col-8 col-md-4 border border-start-0 text-center py-2">
             {{ $loan->destination ?? '-' }}
         </div>
     </div>
 
     <div class="row g-0 mb-3">
-        <div class="col-2 text-white text-center py-2" style="background-color: {{ $principalColor }}">
+        <div class="col-4 col-md-2 text-white text-center py-2" style="background-color: {{ $principalColor }}">
             DATA EMPRÉSTIMO
         </div>
-        <div class="col-4 border border-start-0 text-center py-2">
+        <div class="col-8 col-md-4 border border-start-0 text-center py-2">
             {{ $loan->start_date->format('d/m/Y') }}
         </div>
-        <div class="col-2 text-white text-center py-2" style="background-color: {{ $principalColor }}">
+        <div class="col-4 col-md-2 text-white text-center py-2" style="background-color: {{ $principalColor }}">
             DATA VENCIMENTO
         </div>
-        <div class="col-4 border border-start-0 text-center py-2">
+        <div class="col-8 col-md-4 border border-start-0 text-center py-2">
             {{ $loan->due_date->format('d/m/Y') }}
             @if ($loan->isOverdue())
                 <span class="badge bg-danger ms-2">VENCIDO</span>
@@ -122,20 +122,20 @@
     </div>
 
     <div class="row g-0 mb-3">
-        <div class="col-2 text-white text-center py-2" style="background-color: {{ $principalColor }}">
+        <div class="col-4 col-md-2 text-white text-center py-2" style="background-color: {{ $principalColor }}">
             DATA DEVOLUÇÃO
         </div>
-        <div class="col-4 border border-start-0 text-center py-2">
+        <div class="col-8 col-md-4 border border-start-0 text-center py-2">
             @if ($loan->returned_date)
                 {{ $loan->returned_date->format('d/m/Y') }}
             @else
                 <span class="text-muted">Ainda não devolvido</span>
             @endif
         </div>
-        <div class="col-2 text-white text-center py-2" style="background-color: {{ $principalColor }}">
+        <div class="col-4 col-md-2 text-white text-center py-2" style="background-color: {{ $principalColor }}">
             QTDE ITENS
         </div>
-        <div class="col-4 border border-start-0 text-center py-2">
+        <div class="col-8 col-md-4 border border-start-0 text-center py-2">
             {{ $loan->loanItems->count() }}
             @if ($loan->loanItems->count() === 1)
                 item
@@ -147,10 +147,10 @@
 
     @if ($loan->notes)
         <div class="row g-0 mb-3">
-            <div class="col-2 text-white text-center py-2" style="background-color: {{ $principalColor }}">
+            <div class="col-4 col-md-2 text-white text-center py-2" style="background-color: {{ $principalColor }}">
                 OBSERVAÇÕES
             </div>
-            <div class="col-10 border border-start-0 py-2 px-3">
+            <div class="col-8 col-md-10 border border-start-0 py-2 px-3">
                 {{ $loan->notes }}
             </div>
         </div>

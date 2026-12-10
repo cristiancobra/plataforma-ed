@@ -28,73 +28,16 @@
 
 
 @section('fieldsId')
-    <div class='col-2 pe-0' style='text-align: center'>
-        <div class='show-label'>
-            META
-        </div>
-        <div class='show-label'>
-            ORGANIZAÇÃO
-        </div>
-        <div class='show-label'>
-            CONTATO
-        </div>
-    </div>
-    <div class='col-4 ps-0' style='text-align: center'>
-        @if ($project->goal)
-            <a href='{{ route('goal.show', ['goal' => $project->goal_id]) }}'>
-                <div class='show-field-end'>
-                    {{ $project->goal->name }}
-                </div>
-            </a>
-        @else
-            <div class='show-field-end'>
-                Não possui
-            </div>
-        @endif
-
-        @if ($project->company)
-            <a href='{{ route('company.show', ['company' => $project->company]) }}'>
-                <div class='show-field-end'>
-                    {{ $companyName }}
-                </div>
-            </a>
-        @else
-            <div class='show-field-end'>
-                Não possui
-            </div>
-        @endif
-
-
-        @if (isset($project->contact->name))
-            <a href='{{ route('contact.show', ['contact' => $project->contact]) }}'>
-                <div class='show-field-end'>
-                    {{ $project->contact->name }}
-                </div>
-            </a>
-        @else
-            <div class='show-field-end'>
-                Não possui
-            </div>
-        @endif
-    </div>
-    <div class='col-2 pe-0' style='text-align: center'>
-        <div class='show-label'>
-            RESPONSÁVEL
-        </div>
-    </div>
-    <div class='col-4 ps-0' style='text-align: center'>
-        @if (isset($project->user->contact->name))
-            <a href='{{ route('user.show', ['user' => $project->user]) }}'>
-                <div class='show-field-end'>
-                    {{ $project->user->contact->name }}
-                </div>
-            </a>
-        @else
-            <div class='show-field-end'>
-                foi excluído
-            </div>
-    </div>
-    @endif
+    <x-show.field-grid :items="[
+        ['label' => 'META', 'value' => $project->goal->name ?? 'Não possui',
+            'href' => $project->goal ? route('goal.show', ['goal' => $project->goal_id]) : null],
+        ['label' => 'RESPONSÁVEL', 'value' => $project->user->contact->name ?? 'foi excluído',
+            'href' => isset($project->user->contact->name) ? route('user.show', ['user' => $project->user]) : null],
+        ['label' => 'ORGANIZAÇÃO', 'value' => $project->company ? $companyName : 'Não possui',
+            'href' => $project->company ? route('company.show', ['company' => $project->company]) : null],
+        ['label' => 'CONTATO', 'value' => $project->contact->name ?? 'Não possui',
+            'href' => isset($project->contact->name) ? route('contact.show', ['contact' => $project->contact]) : null],
+    ]" />
 @endsection
 
 @section('date_start')

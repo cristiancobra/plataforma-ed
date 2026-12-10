@@ -29,33 +29,11 @@
 
 
 @section('fieldsId')
-    <div class='col-2 pe-0' style='text-align: center'>
-        <div class='show-label'>
-            TIPO DE META
-        </div>
-        <div class='show-label'>
-            META
-        </div>
-    </div>
-    <div class='col-4 ps-0' style='text-align: center'>
-        <div class='show-field-end'>
-            {{ $goal->type }}
-        </div>
-        <div class='show-field-end'>
-            {{ $goalSelected }}
-        </div>
-    </div>
-
-    <div class='col-2 pe-0' style='text-align: center'>
-        <div class='show-label'>
-            DEPARTAMENTO
-        </div>
-    </div>
-    <div class='col-4 ps-0' style='text-align: center'>
-        <div class='show-field-end'>
-            {{ $goal->department }}
-        </div>
-    </div>
+    <x-show.field-grid :items="[
+        ['label' => 'TIPO DE META', 'value' => $goal->type],
+        ['label' => 'DEPARTAMENTO', 'value' => $goal->department],
+        ['label' => 'META', 'value' => $goalSelected],
+    ]" />
 @endsection
 
 

@@ -28,54 +28,19 @@
 
 
 @section('fieldsId')
-    <div class="row">
-        <div class='col-2 pe-0' style='text-align: center'>
-            <div class='show-label'>
-                RESPONSÁVEL
-            </div>
-        </div>
-        <div class='col-4 ps-0' style='text-align: center'>
-
-            @if (isset($text->user->contact->name))
-                <a href=' {{ route('user.show', ['user' => $text->user_id]) }}'>
-                    <div class='show-field-end'>
-                        {{ $text->user->contact->name }}
-                    </div>
-                </a>
-            @else
-                <div class='show-field-end'>
-                    foi excluído
-                </div>
-            @endif
-        </div>
-
-        <div class='col-2 pe-0' style='text-align: center'>
-            <div class='show-label'>
-                DEPARTAMENTO
-            </div>
-            <div class='show-label'>
-                PÁGINAS
-            </div>
-        </div>
-        <div class='col-4 ps-0' style='text-align: center'>
-            <div class='show-field-end'>
-                {{ $text->department }}
-            </div>
-            @if ($pages == null)
-                <div class='show-field-end'>
-                    não vinculado
-                </div>
-            @else
-                @foreach ($pages as $page)
-                    <a href=' {{ route('page.edit', ['page' => $page]) }}'>
-                        <div class='show-field-end'>
-                            {{ $page->name }}
-                        </div>
-                    </a>
-                @endforeach
-            @endif
-        </div>
-    </div>
+    @php
+        // várias páginas: lista de links (HtmlString) dentro do valor
+        $pagesValue = empty($pages) || count($pages) == 0
+            ? 'não vinculado'
+            : new \Illuminate\Support\HtmlString(collect($pages)->map(fn ($page) =>
+                '<a href="' . e(route('page.edit', ['page' => $page])) . '">' . e($page->name) . '</a>')->implode('<br>'));
+    @endphp
+    <x-show.field-grid :items="[
+        ['label' => 'RESPONSÁVEL', 'value' => $text->user->contact->name ?? 'foi excluído',
+            'href' => isset($text->user->contact->name) ? route('user.show', ['user' => $text->user_id]) : null],
+        ['label' => 'DEPARTAMENTO', 'value' => $text->department],
+        ['label' => 'PÁGINAS', 'value' => $pagesValue],
+    ]" />
 @endsection
 
 

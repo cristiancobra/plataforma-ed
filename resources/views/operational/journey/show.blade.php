@@ -39,64 +39,18 @@
 @endsection
 
 @section('fieldsId')
-    <div class='col-2 pe-0' style='text-align: center'>
-        <div class='show-label'>
-            TAREFA
-        </div>
-        <div class='show-label'>
-            OPORTUNIDADE
-        </div>
-    </div>
-    <div class='col-4 ps-0' style='text-align: center'>
-        <div class='show-field-end'>
-            @if ($journey->task)
-                <a href="{{ route('task.show', ['task' => $journey->task->id]) }}">
-                    {{ $journey->task->name }}
-                </a>
-            @else
-                Tarefa excluída
-            @endif
-        </div>
-        <div class='show-field-end'>
-            @if ($journey->task)
-                @if ($journey->task->opportunity)
-                    <a href="{{ route('opportunity.show', ['opportunity' => $journey->task->opportunity->id]) }}">
-                        {{ $journey->task->opportunity->name }}
-                    </a>
-                @else
-                    Não possui
-                @endif
-            @else
-                Tarefa excluída
-            @endif
-        </div>
-    </div>
-    <div class='col-2 pe-0' style='text-align: center'>
-        <div class='show-label'>
-            CONTATO
-        </div>
-        <div class='show-label'>
-            DEPARTAMENTO
-        </div>
-    </div>
-    <div class='col-4 ps-0' style='text-align: center'>
-        <div class='show-field-end'>
-            @if ($journey->task->contact)
-                <a href="{{ route('contact.show', ['contact' => $journey->task->contact->id]) }}">
-                    {{ $journey->task->contact->name }}
-                </a>
-            @else
-                --
-            @endif
-        </div>
-        <div class='show-field-end'>
-            @if ($journey->task->department)
-                {{ $journey->task->department }}
-            @else
-                --
-            @endif
-        </div>
-    </div>
+    @php
+        $journeyTask = $journey->task;
+    @endphp
+    <x-show.field-grid :items="[
+        ['label' => 'TAREFA', 'value' => $journeyTask->name ?? 'Tarefa excluída',
+            'href' => $journeyTask ? route('task.show', ['task' => $journeyTask->id]) : null],
+        ['label' => 'CONTATO', 'value' => $journeyTask->contact->name ?? '--',
+            'href' => isset($journeyTask->contact) ? route('contact.show', ['contact' => $journeyTask->contact->id]) : null],
+        ['label' => 'OPORTUNIDADE', 'value' => $journeyTask ? ($journeyTask->opportunity->name ?? 'Não possui') : 'Tarefa excluída',
+            'href' => isset($journeyTask->opportunity) ? route('opportunity.show', ['opportunity' => $journeyTask->opportunity->id]) : null],
+        ['label' => 'DEPARTAMENTO', 'value' => $journeyTask->department ?? '--'],
+    ]" />
 @endsection
 
 

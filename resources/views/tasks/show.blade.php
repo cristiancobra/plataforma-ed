@@ -43,160 +43,25 @@
 
 
 @section('fieldsId')
-    <div class='col-2 pe-0' style='text-align: center'>
-        <div class='show-label'>
-            CONTATO
-        </div>
-        <div class='show-label'>
-            ORGANIZAÇÃO
-        </div>
-        <div class='show-label'>
-            OPORTUNIDADE
-        </div>
-        <div class='show-label'>
-            PRIORIDADE
-        </div>
-    </div>
-    <div class='col-4 ps-0' style='text-align: center'>
-
-        @if (isset($task->contact->name))
-            <a href='{{ route('contact.show', ['contact' => $task->contact_id]) }}'>
-                <div class='show-field-end'>
-                    {{ $task->contact->name }}
-                </div>
-            </a>
-        @else
-            <div class='show-field-end'>
-                Não possui
-            </div>
-        @endif
-
-        @if (isset($task->company->name))
-            <a href='{{ route('company.show', ['company' => $task->company_id]) }}'>
-                <div class='show-field-end'>
-                    {{ $task->company->name }}
-                </div>
-            </a>
-        @else
-            <div class='show-field-end'>
-                Pessoa física
-            </div>
-        @endif
-
-
-        @if (isset($task->opportunity->id))
-            <a href=' {{ route('opportunity.show', ['opportunity' => $task->opportunity]) }}'>
-                <div class='show-field-end'>
-                    {{ $task->opportunity->name }}
-                </div>
-            </a>
-        @else
-            <div class='show-field-end'>
-                Não possui
-            </div>
-        @endif
-
-        @if (isset($task->priority))
-            <div class='show-field-end'>
-                {{ $task->priority }}
-            </div>
-        @else
-            <div class='show-field-end'>
-                Não possui
-            </div>
-        @endif
-
-    </div>
-
-    <div class='col-2 pe-0' style='text-align: center'>
-        <div class='show-label'>
-            DEPARTAMENTO
-        </div>
-        <div class='show-label'>
-            RESPONSÁVEL
-        </div>
-        <div class='show-label'>
-            PROJETO
-        </div>
-        <div class='show-label'>
-            ETAPA
-        </div>
-        <div class='show-label'>
-            META
-        </div>
-        <div class='show-label'>
-            PONTOS
-        </div>
-    </div>
-    <div class='col-4 ps-0' style='text-align: center'>
-        <div class='show-field-end'>
-            @if (isset($task->department))
-                {{ $task->department }}
-            @else
-                --
-            @endif
-        </div>
-
-
-        @if (isset($task->user->contact->name))
-            <a href=' {{ route('user.show', ['user' => $task->user_id]) }}'>
-                <div class='show-field-end'>
-                    {{ $task->user->contact->name }}
-                </div>
-            </a>
-        @else
-            <div class='show-field-end'>
-                foi excluído
-            </div>
-        @endif
-
-        @if ($task->project)
-            <a href=' {{ route('project.show', ['project' => $task->project]) }}'>
-                <div class='show-field-end'>
-                    {{ $task->project->name }}
-                </div>
-            </a>
-        @else
-            <div class='show-field-end'>
-                Não possui
-            </div>
-        @endif
-
-        @if ($task->stage)
-            <a href=' {{ route('stage.show', ['stage' => $task->stage]) }}'>
-                <div class='show-field-end'>
-                    {{ $task->stage->name }}
-                </div>
-            </a>
-        @else
-            <div class='show-field-end'>
-                Não possui
-            </div>
-        @endif
-
-        @if (isset($task->project->goal))
-            <a href=' {{ route('goal.show', ['goal' => $task->project->goal]) }}'>
-                <div class='show-field-end'>
-                    {{ $task->project->goal->name }}
-                </div>
-            </a>
-        @else
-            <div class='show-field-end'>
-                Não possui
-            </div>
-        @endif
-
-        @if (isset($task->points))
-            <div class='show-field-end'>
-                {{ $task->points }}
-            </div>
-        @else
-            <div class='show-field-end'>
-                --
-            </div>
-        @endif
-
-    </div>
+    <x-show.field-grid :items="[
+        ['label' => 'CONTATO', 'value' => $task->contact->name ?? 'Não possui',
+            'href' => isset($task->contact->name) ? route('contact.show', ['contact' => $task->contact_id]) : null],
+        ['label' => 'DEPARTAMENTO', 'value' => $task->department ?? '--'],
+        ['label' => 'ORGANIZAÇÃO', 'value' => $task->company->name ?? 'Pessoa física',
+            'href' => isset($task->company->name) ? route('company.show', ['company' => $task->company_id]) : null],
+        ['label' => 'RESPONSÁVEL', 'value' => $task->user->contact->name ?? 'foi excluído',
+            'href' => isset($task->user->contact->name) ? route('user.show', ['user' => $task->user_id]) : null],
+        ['label' => 'OPORTUNIDADE', 'value' => $task->opportunity->name ?? 'Não possui',
+            'href' => isset($task->opportunity->id) ? route('opportunity.show', ['opportunity' => $task->opportunity]) : null],
+        ['label' => 'PROJETO', 'value' => $task->project->name ?? 'Não possui',
+            'href' => $task->project ? route('project.show', ['project' => $task->project]) : null],
+        ['label' => 'PRIORIDADE', 'value' => $task->priority ?? 'Não possui'],
+        ['label' => 'ETAPA', 'value' => $task->stage->name ?? 'Não possui',
+            'href' => $task->stage ? route('stage.show', ['stage' => $task->stage]) : null],
+        ['label' => 'PONTOS', 'value' => $task->points ?? '--'],
+        ['label' => 'META', 'value' => $task->project->goal->name ?? 'Não possui',
+            'href' => isset($task->project->goal) ? route('goal.show', ['goal' => $task->project->goal]) : null],
+    ]" />
 @endsection
 
 

@@ -21,41 +21,12 @@
 
 
 @section('fieldsId')
-    <div class='col-2 pe-0' style='text-align: center'>
-        <div class='show-label'>
-            COORDENADOR
-        </div>
-        <div class='show-label'>
-            VENCIMENTO
-        </div>
-    </div>
-    <div class='col-4 ps-0' style='text-align: center'>
-        @if ($owner)
-            <a href='{{ route('user.show', ['user' => $owner]) }}'>
-                <div class='show-field-end'>
-                    {{ $owner->contact->name }}
-                </div>
-            </a>
-        @else
-            <div class='show-field-end'>
-                --
-            </div>
-        @endif
-        <div class='show-field-end'>
-            {{ $account->due_date }}
-        </div>
-    </div>
-
-    <div class='col-2 pe-0' style='text-align: center'>
-        <div class='show-label'>
-            CRIADA EM
-        </div>
-    </div>
-    <div class='col-4 ps-0' style='text-align: center'>
-        <div class='show-field-end d-flex justify-content-end'>
-            {{ date('d/m/Y H:i', strtotime($account->created_at)) }}
-        </div>
-    </div>
+    <x-show.field-grid :items="[
+        ['label' => 'COORDENADOR', 'value' => $owner->contact->name ?? '--',
+            'href' => $owner ? route('user.show', ['user' => $owner]) : null],
+        ['label' => 'CRIADA EM', 'value' => date('d/m/Y H:i', strtotime($account->created_at))],
+        ['label' => 'VENCIMENTO', 'value' => $account->due_date],
+    ]" />
 @endsection
 
 @section('description')

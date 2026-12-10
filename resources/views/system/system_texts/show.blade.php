@@ -26,16 +26,9 @@
 
 
 @section('fieldsId')
-    <div class='col-md-2 col-sm-4' style='text-align: center'>
-        <div class='show-label'>
-            DEPARTAMENTO
-        </div>
-    </div>
-    <div class='col-md-4 col-sm-8' style='text-align: center'>
-        <div class='show-field-end'>
-            {{ $systemText->department }}
-        </div>
-    </div>
+    <x-show.field-grid :items="[
+        ['label' => 'DEPARTAMENTO', 'value' => $systemText->department],
+    ]" />
 @endsection
 
 

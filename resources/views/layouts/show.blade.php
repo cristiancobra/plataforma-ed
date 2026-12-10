@@ -30,15 +30,15 @@
                 <section id='white-page' class='white-page'>
                     <div id="app">
                         <div class='row d-flex mt-4'>
-                            <div class='col-8'>
-                                <h2 class="fw-bold" style="color: {{ $principalColor }}">
+                            <div class='col-12 col-md-8'>
+                                <h2 class="fw-bold" style="color: {{ $principalColor }}; overflow-wrap: anywhere;">
                                     @yield('name')
                                 </h2>
                             </div>
-                            <div class='col-2'>
+                            <div class='col-6 col-md-2'>
                                 <div-priority :priority="{{ isset($priority) ? json_encode($priority) : 'null' }}" />
                             </div>
-                            <div class='col-2'>
+                            <div class='col-6 col-md-2'>
                                 <div-status :status="{{ isset($status) ? json_encode($status) : 'null' }}" />
                             </div>
                         </div>
@@ -46,18 +46,18 @@
                     </div>
 
 
-                    <div class='row' style='margin-top: 40px'>
+                    <div class='row mx-0' style='margin-top: 40px'>
                         @yield('fieldsId')
                     </div>
 
-                    <div class='row mt-5'>
-                        <div class='col-4' style='text-align: center'>
+                    <div class='row mt-5 show-dates'>
+                        <div class='col-4 px-1' style='text-align: center'>
                             @yield('date_start')
                         </div>
-                        <div class='col-4'>
+                        <div class='col-4 px-1'>
                             @yield('date_due')
                         </div>
-                        <div class='col-4'>
+                        <div class='col-4 px-1'>
                             @yield('date_conclusion')
                         </div>
                     </div>

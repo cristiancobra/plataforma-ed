@@ -28,51 +28,14 @@
 
 
 @section('fieldsId')
-    <div class='col-3 pe-0' style='text-align: center'>
-        <div class='show-label'>
-            PERÍODO
-        </div>
-        <div class='show-label' style='text-align: left'>
-            CRESCIMENTO DAS VENDAS
-        </div>
-        <div class='show-label' style='text-align: left'>
-            CRESCIMENTO DAS DESPESAS
-        </div>
-    </div>
-    <div class='col-3 ps-0' style='text-align: center'>
-        <div class='show-field-end'>
-            {{ $planning->months }} meses
-        </div>
-        <div class='show-field-end'>
-            {{ $planning->growth_rate }} %
-        </div>
-        <div class='show-field-end'>
-            {{ $planning->increased_expenses }} %
-        </div>
-    </div>
-
-    <div class='col-3 pe-0' style='text-align: center'>
-        <div class='show-label'>
-            QTDE INICIAL DE VENDAS
-        </div>
-        <div class='show-label' style='text-align: left'>
-            VALOR INICIAL DAS VENDAS
-        </div>
-        <div class='show-label' style='text-align: left'>
-            VALOR INICIAL DAS DESPESAS
-        </div>
-    </div>
-    <div class='col-3 ps-0' style='text-align: center'>
-        <div class='show-field-end'>
-            {{ $planning->total_amount }}
-        </div>
-        <div class='show-field-end'>
-            {{ formatCurrencyReal($planning->total_price) }}
-        </div>
-        <div class='show-field-end'>
-            {{ $planning->increased_expenses }} %
-        </div>
-    </div>
+    <x-show.field-grid :items="[
+        ['label' => 'PERÍODO', 'value' => $planning->months . ' meses'],
+        ['label' => 'QTDE INICIAL DE VENDAS', 'value' => $planning->total_amount],
+        ['label' => 'CRESCIMENTO DAS VENDAS', 'value' => $planning->growth_rate . ' %'],
+        ['label' => 'VALOR INICIAL DAS VENDAS', 'value' => formatCurrencyReal($planning->total_price)],
+        ['label' => 'CRESCIMENTO DAS DESPESAS', 'value' => $planning->increased_expenses . ' %'],
+        ['label' => 'VALOR INICIAL DAS DESPESAS', 'value' => formatCurrencyReal($planning->expenses)],
+    ]" />
 @endsection
 
 

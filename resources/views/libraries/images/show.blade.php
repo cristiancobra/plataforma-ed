@@ -24,34 +24,18 @@
 
 
 @section('fieldsId')
-    <div class="row">
-        <div class='col-2 pe-0' style='text-align: center'>
-            <div class='show-label'>
-                ENVIADO POR
-            </div>
-        </div>
-        <div class='col-4 ps-0' style='text-align: center'>
-            @if ($image->contact_id != null or $image->contact_id != 0)
-                <div class='show-field-end'>
-                    <a class='white' href=' {{ route('contact.show', ['contact' => $image->contact_id]) }}'>
-                        {{ $image->contact->name }}
-                    </a>
-                </div>
-            @elseif(isset($image->user->image))
-                <a href=' {{ route('user.show', ['user' => $image->user_id]) }}'>
-                    <div class='show-field-end'>
-                        {{ $image->user->contact->name }}
-                    </div>
-                </a>
-            @else
-                <div class='show-field-end'>
-                    foi excluído
-                </div>
-            @endif
-        </div>
-    </div>
+    @php
+        if ($image->contact) {
+            $sender = ['value' => $image->contact->name, 'href' => route('contact.show', ['contact' => $image->contact_id])];
+        } elseif (isset($image->user->contact->name)) {
+            $sender = ['value' => $image->user->contact->name, 'href' => route('user.show', ['user' => $image->user_id])];
+        } else {
+            $sender = ['value' => 'foi excluído'];
+        }
+    @endphp
+    <x-show.field-grid :items="[['label' => 'ENVIADO POR'] + $sender]" />
     <div class="row mt-5">
-        <div class='col-12 pe-0' style='text-align: center'>
+        <div class='col-12' style='text-align: center'>
             <div class='image-show'>
                 <img src="{{ asset('storage/' . $image->path) }}"
                     style="max-width: 100%; max-height: 100%; object-fit: contain;" alt="{{ $image->name }}">
