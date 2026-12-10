@@ -28,7 +28,7 @@
 @section('table')
     <x-table.header :background-color="$principalColor" :columns="[
         ['label' => 'DATA', 'class' => 'col-2'],
-        ['label' => 'TAREFA', 'class' => 'col-4'],
+        ['label' => 'TAREFA', 'class' => 'col-4', 'mobile' => 'title'],
         ['label' => 'RESPONSÁVEL', 'class' => 'col-2'],
         ['label' => 'INÍCIO', 'class' => 'col-1'],
         ['label' => 'TÉRMINO', 'class' => 'col-1'],

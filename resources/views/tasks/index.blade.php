@@ -42,7 +42,7 @@
 @section('table')
     <x-table.header :background-color="$principalColor" class="mt-2 mb-2" :columns="[
         ['label' => 'RESPONSÁVEL', 'class' => 'col-1'],
-        ['label' => 'NOME', 'class' => 'col-4'],
+        ['label' => 'NOME', 'class' => 'col-4', 'mobile' => 'title'],
         ['label' => 'CONTATO', 'class' => 'col-2'],
         ['label' => 'ORGANIZAÇÃO', 'class' => 'col-2'],
         ['label' => 'PRAZO', 'class' => 'col-1'],

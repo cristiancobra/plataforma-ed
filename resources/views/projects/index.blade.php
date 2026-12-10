@@ -42,44 +42,27 @@
 
 
 @section('table')
-    <div class="row table-header" style="background-color: {{ $principalColor }}">
-        <div class="col-1">
-            RESPONSÁVEL
-        </div>
-        <div class="col-4">
-            NOME
-        </div>
-        <div class="col-3">
-            META
-        </div>
-        <div class="col-2">
-            ORGANIZAÇÃO
-        </div>
-        <div class="col-1">
-            PRAZO
-        </div>
-        <div class="col-1">
-            SITUAÇÃO
-        </div>
-    </div>
+    <x-table.header :background-color="$principalColor" :columns="[
+        ['label' => 'RESPONSÁVEL', 'class' => 'col-1'],
+        ['label' => 'NOME', 'class' => 'col-4', 'mobile' => 'title'],
+        ['label' => 'META', 'class' => 'col-3'],
+        ['label' => 'ORGANIZAÇÃO', 'class' => 'col-2'],
+        ['label' => 'PRAZO', 'class' => 'col-1'],
+        ['label' => 'SITUAÇÃO', 'class' => 'col-1'],
+    ]" />
 
     @foreach ($projects as $project)
-        <div class="row table2 position-relative"
-            style="
-                                                                            color: {{ $principalColor }};
-                                                                            border-left-color: {{ $complementaryColor }}
-                                                                            ">
-            <a class="stretched-link "href=" {{ route('project.show', ['project' => $project]) }}">
-            </a>
+        <div class="row row-link table2 position-relative" data-href="{{ route('project.show', ['project' => $project]) }}"
+            style="color: {{ $principalColor }}; border-left-color: {{ $complementaryColor }}">
             <div class="cel col-1">
                 @if (isset($project->user->image))
                     <div class='profile-picture-small'>
-                        <a class='white' href=' {{ route('user.show', ['user' => $project->user->id]) }}'>
+                        <a class='white' href='{{ route('user.show', ['user' => $project->user->id]) }}'>
                             <img src='{{ asset($project->user->image->path) }}' width='100%' height='100%'>
                         </a>
                     </div>
                 @elseif(isset($project->user->contact->name))
-                    <a class='white' href=' {{ route('user.show', ['user' => $project->user->id]) }}'>
+                    <a class='white' href='{{ route('user.show', ['user' => $project->user->id]) }}'>
                         {{ $project->user->contact->name }}
                     </a>
                 @else
@@ -89,24 +72,12 @@
             <div class="cel col-4 justify-content-start">
                 {{ $project->name }}
             </div>
-
             <div class="cel col-3">
-                @if (isset($project->goal))
-                    {{ $project->goal->name }}
-                @else
-                    Não possui
-                @endif
+                {{ $project->goal->name ?? 'Não possui' }}
             </div>
-
-            @if (isset($project->company->name))
-                <div class="cel col-2">
-                    {{ $project->company->name }}
-                </div>
-            @else
-                <div class="cel col-2">
-                    Pessoa física
-                </div>
-            @endif
+            <div class="cel col-2">
+                {{ $project->company->name ?? 'Pessoa física' }}
+            </div>
             <div class="cel col-1">
                 {{ dateBr($project->date_due) }}
             </div>

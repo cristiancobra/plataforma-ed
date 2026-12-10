@@ -30,7 +30,7 @@
         ['label' => 'ID', 'class' => 'col-1'],
         ['label' => 'CREDOR', 'class' => 'col-2'],
         ['label' => 'DEVEDOR', 'class' => 'col-2'],
-        ['label' => 'ITENS', 'class' => 'col-2'],
+        ['label' => 'ITENS', 'class' => 'col-2', 'mobile' => 'title'],
         ['label' => 'EMPRÉSTIMO', 'class' => 'col-1'],
         ['label' => 'VENCIMENTO', 'class' => 'col-1'],
         ['label' => 'DEVOLUÇÃO', 'class' => 'col-1'],

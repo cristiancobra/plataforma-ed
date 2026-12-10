@@ -30,60 +30,41 @@
                 class="labels">{{ $totalGBs }}GBs </span>
         </p>
         <br>
-        <table class="table-list">
-            <tr>
-                <td class="table-list-header">
-                    TÍTULO
-                </td>
-                <td class="table-list-header">
-                    ESCRITO POR
-                </td>
-                <td class="table-list-header">
-                    Espaço
-                </td>
-                <td class="table-list-header">
-                    Senha
-                </td>
-                <td class="table-list-header">
-                    Status
-                </td>
-            </tr>
+        <x-table.header :background-color="$principalColor" class="mt-2" :columns="[
+            ['label' => 'TÍTULO', 'class' => 'col-4'],
+            ['label' => 'ESCRITO POR', 'class' => 'col-3'],
+            ['label' => 'ESPAÇO', 'class' => 'col-1'],
+            ['label' => 'SENHA', 'class' => 'col-2'],
+            ['label' => 'SITUAÇÃO', 'class' => 'col-2'],
+        ]" />
 
-            @foreach ($emails as $email)
-                <tr class="row-link" data-href="{{ route('email.show', ['email' => $email]) }}" style="font-size: 16px">
-                    <td class="table-list-left">
-                        <a class="button-round" href=" https://empresadigital.net.br/webmail" target="_blank">
-                            <i class='fa fa-envelope'></i>
-                        </a>
-                        
-                        {{ $email->title }}
-                    </td>
-                    <td class="table-list-center">
-                        {{ $email->user->contact->name }}
-                    </td>
-                    <td class="table-list-center">
-                        {{ $email->storage }}
-                    </td>
-                    <td class="table-list-center">
-                        {{ $email->email_password }}
-                    </td>
-                    @if ($email->status == 'desativado')
-                        <td class="button-disable">
-                            {{ $email->status }}
-                        </td>
-                    @elseif ($email->status == 'ativo')
-                        <td class="button-active">
-                            {{ $email->status }}
-                        </td>
-                    @else
-                        ($email->status == "pendente")
-                        <td class="button-delete">
-                            {{ $email->status }}
-                        </td>
-                    @endif
-                </tr>
-            @endforeach
-        </table>
+        @foreach ($emails as $email)
+            <div class="row row-link border-bottom py-2 align-items-center"
+                data-href="{{ route('email.show', ['email' => $email]) }}">
+                <div class="col-4 fw-bold">
+                    <a class="button-round" href="https://empresadigital.net.br/webmail" target="_blank" title="Webmail">
+                        <i class='fa fa-envelope'></i>
+                    </a>
+                    {{ $email->title }}
+                </div>
+                <div class="col-3 text-center">
+                    {{ $email->user->contact->name ?? '-' }}
+                </div>
+                <div class="col-1 text-center">
+                    {{ $email->storage }}
+                </div>
+                <div class="col-2 text-center">
+                    {{ $email->email_password }}
+                </div>
+                <div class="col-2 text-center">
+                    <x-table.badge :label="$email->status" :colors="match ($email->status) {
+                        'ativo' => ['#E3F5E8', '#28A745'],
+                        'desativado' => null,
+                        default => ['#FFF6D6', '#B88700'],
+                    }" />
+                </div>
+            </div>
+        @endforeach
     </div>
     <br>
 @endsection

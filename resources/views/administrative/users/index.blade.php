@@ -33,7 +33,7 @@
     </form>
     <x-table.header :background-color="$principalColor" :columns="[
         ['label' => 'FOTO', 'class' => 'col-1'],
-        ['label' => 'NOME', 'class' => 'col-4'],
+        ['label' => 'NOME', 'class' => 'col-4', 'mobile' => 'title'],
         ['label' => 'PERFIL', 'class' => 'col-2'],
         ['label' => 'EMAIL', 'class' => 'col-5'],
     ]" />

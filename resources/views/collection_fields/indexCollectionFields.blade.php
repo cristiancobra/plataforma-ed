@@ -20,7 +20,7 @@
 
     <x-table.header :background-color="$principalColor" :columns="[
         ['label' => 'ORDEM', 'class' => 'col-1 text-center'],
-        ['label' => 'CAMPO', 'class' => 'col-3'],
+        ['label' => 'CAMPO', 'class' => 'col-3', 'mobile' => 'title'],
         ['label' => 'TIPO DO CAMPO', 'class' => 'col-2 text-center'],
         ['label' => 'TIPOS DE ACERVO', 'class' => 'col-2 text-center'],
         ['label' => 'OBRIGATÓRIO', 'class' => 'col-1 text-center'],

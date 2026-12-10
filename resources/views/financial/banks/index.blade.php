@@ -17,7 +17,7 @@
 @section('table')
     <x-table.header :background-color="$principalColor" :columns="[
         ['label' => 'ID', 'class' => 'col-1'],
-        ['label' => 'NOME', 'class' => 'col-9'],
+        ['label' => 'NOME', 'class' => 'col-9', 'mobile' => 'title'],
         ['label' => 'CÓDIGO', 'class' => 'col-2'],
     ]" />
     @foreach ($banks as $bank)

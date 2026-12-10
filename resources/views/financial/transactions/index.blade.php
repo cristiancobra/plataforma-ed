@@ -82,41 +82,25 @@
 @endsection
 
 @section('table')
-    <div class='row  table-header mt-5 mb-2' style="background-color: {{ $complementaryColor }}">
-        <div class='col-2'>
-            DATA
-        </div>
-        <div class='col-4'>
-            OPORTUNIDADE
-        </div>
-        <div class='col-1'>
-            FATURA
-        </div>
-        <div class='col-2'>
-            CONTA BANCÁRIA
-        </div>
-        <div class='col-2'>
-            ORIGEM / DESTINO
-        </div>
-        <div class='col-1'>
-            VALOR
-        </div>
-    </div>
+    <x-table.header :background-color="$complementaryColor" :columns="[
+        ['label' => 'DATA', 'class' => 'col-2'],
+        ['label' => 'OPORTUNIDADE', 'class' => 'col-4', 'mobile' => 'title'],
+        ['label' => 'FATURA', 'class' => 'col-1'],
+        ['label' => 'CONTA BANCÁRIA', 'class' => 'col-2'],
+        ['label' => 'ORIGEM / DESTINO', 'class' => 'col-2'],
+        ['label' => 'VALOR', 'class' => 'col-1'],
+    ]" />
 
     @foreach ($transactions as $transaction)
-        <div class="row table2 position-relative"
-            style="
-     color: {{ $principalColor }};
-     border-left-color: {{ $complementaryColor }}
-     ">
-            <a class='stretched-link' href=' {{ route('transaction.show', ['transaction' => $transaction->id]) }}'>
-            </a>
+        <div class="row row-link table2 position-relative"
+            data-href="{{ route('transaction.show', ['transaction' => $transaction->id]) }}"
+            style="color: {{ $principalColor }}; border-left-color: {{ $complementaryColor }}">
             <div class='cel col-2'>
                 {{ dateBr($transaction->pay_day) }}
             </div>
             <div class='cel col-4'>
                 @if (isset($transaction->invoice->opportunity))
-                    <a href=' {{ route('opportunity.show', ['opportunity' => $transaction->invoice->opportunity_id]) }}'>
+                    <a href='{{ route('opportunity.show', ['opportunity' => $transaction->invoice->opportunity_id]) }}'>
                         {{ $transaction->invoice->opportunity->name }}
                     </a>
                 @else
@@ -125,7 +109,7 @@
             </div>
             <div class='cel col-1'>
                 @if ($transaction->invoice_id != null)
-                    <a class='white' href=' {{ route('invoice.show', ['invoice' => $transaction->invoice_id]) }}'>
+                    <a class='white' href='{{ route('invoice.show', ['invoice' => $transaction->invoice_id]) }}'>
                         {{ $transaction->invoice_id }}
                     </a>
                 @else
@@ -135,7 +119,7 @@
             <div class='cel col-2'>
                 @if ($transaction->bankAccount)
                     <a class='white'
-                        href=' {{ route('bankAccount.show', ['bankAccount' => $transaction->bankAccount->id]) }}'>
+                        href='{{ route('bankAccount.show', ['bankAccount' => $transaction->bankAccount->id]) }}'>
                         {{ $transaction->bankAccount->name }}
                     </a>
                 @else
@@ -145,17 +129,17 @@
             <div class='cel col-2'>
                 @if (app('request')->input('contact_id'))
                     <a class='white'
-                        href=' {{ route('contact.show', ['contact' => app('request')->input('contact_id')]) }}'>
+                        href='{{ route('contact.show', ['contact' => app('request')->input('contact_id')]) }}'>
                         {{ $transaction->invoice->contact->name }}
                     </a>
                 @elseif(isset($transaction->invoice->company->name))
                     <a class='white'
-                        href=' {{ route('company.show', ['company' => $transaction->invoice->company->id]) }}'>
+                        href='{{ route('company.show', ['company' => $transaction->invoice->company->id]) }}'>
                         {{ $transaction->invoice->company->name }}
                     </a>
                 @elseif(isset($transaction->invoice->contact->name))
                     <a class='white'
-                        href=' {{ route('contact.show', ['contact' => $transaction->invoice->contact->id]) }}'>
+                        href='{{ route('contact.show', ['contact' => $transaction->invoice->contact->id]) }}'>
                         {{ $transaction->invoice->contact->name }}
                     </a>
                 @elseif($transaction->type == 'transferência')
@@ -164,23 +148,17 @@
                     Não possui
                 @endif
             </div>
-            @if ($transaction->value < 1)
-                <div class='cel col-1 justify-content-end' style='color:red'>
-                    {{ formatCurrencyReal($transaction->value) }}
-                </div>
-            @else
-                <div class='cel col-1 justify-content-end'>
-                    {{ formatCurrencyReal($transaction->value) }}
-                </div>
-            @endif
+            <div class='cel col-1 justify-content-end' @if ($transaction->value < 1) style='color:red' @endif>
+                {{ formatCurrencyReal($transaction->value) }}
+            </div>
         </div>
     @endforeach
 
     <div class='row  table-header mt-5 mb-2' style="background-color: {{ $complementaryColor }}">
-        <div class='offset-9 col-1'>
+        <div class='col-6 col-md-1 offset-md-9'>
             TOTAL
         </div>
-        <div class='col-2 justify-content-end pe-0'>
+        <div class='col-6 col-md-2 justify-content-end pe-0'>
             {{ formatCurrencyReal($transactionsTotal) }}
         </div>
     </div>

@@ -301,7 +301,7 @@
     </div>
     <x-table.header :background-color="$principalColor" :columns="[
         ['label' => 'CRIAÇÃO', 'class' => 'col-2'],
-        ['label' => 'TAREFA', 'class' => 'col-3'],
+        ['label' => 'TAREFA', 'class' => 'col-3', 'mobile' => 'title'],
         ['label' => 'DESCRIÇÃO', 'class' => 'col-4'],
         ['label' => 'CONCLUSÃO', 'class' => 'col-1'],
         ['label' => 'PRIORIDADE', 'class' => 'col-1'],
@@ -450,7 +450,7 @@
         </x-slot:actions>
     <x-table.header :background-color="$principalColor" :columns="[
         ['label' => 'CRIAÇÃO', 'class' => 'col-2'],
-        ['label' => 'TAREFA', 'class' => 'col-3'],
+        ['label' => 'TAREFA', 'class' => 'col-3', 'mobile' => 'title'],
         ['label' => 'DESCRIÇÃO', 'class' => 'col-4'],
         ['label' => 'PRAZO', 'class' => 'col-1'],
         ['label' => 'PRIORIDADE', 'class' => 'col-1'],
@@ -485,7 +485,7 @@
         </x-slot:actions>
     <x-table.header :background-color="$principalColor" :columns="[
         ['label' => 'CRIAÇÃO', 'class' => 'col-1'],
-        ['label' => 'TAREFA', 'class' => 'col-2'],
+        ['label' => 'TAREFA', 'class' => 'col-2', 'mobile' => 'title'],
         ['label' => 'DESCRIÇÃO', 'class' => 'col-4'],
         ['label' => 'RESPONSÁVEL', 'class' => 'col-2'],
         ['label' => 'CONCLUSÃO', 'class' => 'col-1'],

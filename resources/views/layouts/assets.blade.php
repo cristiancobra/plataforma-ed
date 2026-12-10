@@ -86,6 +86,35 @@
     });
 </script>
 <script>
+    // listagens no celular: cada .row-link recebe os rótulos do último cabeçalho de tabela (.mlist-head, componente table.header) acima dela,
+    // para o CSS (index.css, < 768px) exibir a linha como card com "RÓTULO / valor"
+    document.addEventListener('DOMContentLoaded', function() {
+        var columns = null, head = null;
+        document.querySelectorAll('.mlist-head, .row-link').forEach(function(el) {
+            if (el.classList.contains('mlist-head')) {
+                head = el;
+                columns = Array.prototype.map.call(el.children, function(c) {
+                    return { label: c.textContent.trim(), mobile: c.dataset.mobile || '' };
+                });
+                return;
+            }
+            if (!columns) return;
+            var cells = el.children;
+            var titleIndex = columns.findIndex(function(c) { return c.mobile === 'title'; });
+            el.classList.add('mlist-card');
+            // só esconde no celular o cabeçalho que de fato tem linhas viradas em card
+            head.classList.add('mlist-active');
+            Array.prototype.forEach.call(cells, function(cell, i) {
+                if (i === (titleIndex < 0 ? 0 : titleIndex)) cell.classList.add('mlist-title');
+                // rótulos só quando as células batem com as colunas do cabeçalho
+                if (cells.length !== columns.length) return;
+                cell.dataset.label = columns[i].label;
+                if (columns[i].mobile === 'hide') cell.classList.add('mlist-hide');
+            });
+        });
+    });
+</script>
+<script>
     // confirmação por modal: qualquer <form data-confirm="mensagem"> abre um alerta antes de enviar
     // (opcional: data-confirm-title, data-confirm-label)
     (function() {

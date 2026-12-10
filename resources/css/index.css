@@ -735,3 +735,62 @@ td {
 .shortcut h3 {
     font-size: 18px;
 }
+
+/* listagens no celular: cabeçalho some e cada linha vira card (rótulos vêm do script "mlist" em layouts/assets) */
+@media (max-width: 767.98px) {
+    .mlist-head.mlist-active {
+        display: none !important;
+    }
+
+    .row.mlist-card {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: flex-start !important;
+        margin-left: 0;
+        margin-right: 0;
+        padding: 10px 4px !important;
+    }
+
+    .row.mlist-card > * {
+        flex: 0 0 50% !important;
+        width: 50% !important;
+        max-width: 50% !important;
+        padding: 3px 6px;
+        text-align: left !important;
+        justify-content: flex-start !important;
+        font-size: 0.875rem;
+        overflow-wrap: anywhere;
+        flex-wrap: wrap;
+    }
+
+    /* células antigas (.tb das tarefas): sem a borda de tabela, com respiro entre elas */
+    .row.mlist-card > .tb {
+        border: none;
+        border-radius: 6px;
+        margin-top: 4px;
+    }
+
+    .row.mlist-card > .mlist-title {
+        order: -1;
+        flex-basis: 100% !important;
+        width: 100% !important;
+        max-width: 100% !important;
+        font-size: 1rem;
+        font-weight: 700;
+    }
+
+    .row.mlist-card > .mlist-hide {
+        display: none !important;
+    }
+
+    .row.mlist-card > [data-label]:not([data-label=""]):not(.mlist-title)::before {
+        content: attr(data-label);
+        display: block;
+        font-size: 0.68rem;
+        font-weight: 600;
+        letter-spacing: 0.03em;
+        color: #6c757d;
+        text-shadow: none;
+        width: 100%;
+    }
+}

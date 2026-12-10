@@ -34,7 +34,7 @@
 @section('table')
     <x-table.header :background-color="$principalColor" :columns="[
         ['label' => 'FOTO', 'class' => 'col-1'],
-        ['label' => 'NOME', 'class' => 'col-5'],
+        ['label' => 'NOME', 'class' => 'col-5', 'mobile' => 'title'],
         ['label' => 'GRUPO', 'class' => 'col-2'],
         ['label' => 'ESTOQUE', 'class' => 'col-1'],
         ['label' => 'PREÇO', 'class' => 'col-1'],

@@ -79,99 +79,46 @@
 
 
 @section('table')
-    <div class='row  table-header mt-5 mb-2' style="background-color: {{ $principalColor }}">
-        <div class='col-1'>
-            ID
-        </div>
-        <div class="col-3">
-            PROPOSTA
-        </div>
-        <div class="col-2">
-            CONTATO
-        </div>
-        <div class="col-2">
-            ORGANIZAÇÃO
-        </div>
-        <div class="col-1">
-            VENCIMENTO
-        </div>
-        <div class="col-1">
-            TOTAL
-        </div>
-        <div class="col-1">
-            SALDO
-        </div>
-        <div class="col-1">
-            SITUAÇÃO
-        </div>
-    </div>
+    <x-table.header :background-color="$principalColor" :columns="[
+        ['label' => 'ID', 'class' => 'col-1'],
+        ['label' => 'PROPOSTA', 'class' => 'col-3', 'mobile' => 'title'],
+        ['label' => 'CONTATO', 'class' => 'col-2'],
+        ['label' => 'ORGANIZAÇÃO', 'class' => 'col-2'],
+        ['label' => 'VENCIMENTO', 'class' => 'col-1'],
+        ['label' => 'TOTAL', 'class' => 'col-1'],
+        ['label' => 'SALDO', 'class' => 'col-1'],
+        ['label' => 'SITUAÇÃO', 'class' => 'col-1'],
+    ]" />
 
     @foreach ($invoices as $invoice)
-        <div class="row table2 position-relative"
-            style="
-     color: {{ $principalColor }};
-     border-left-color: {{ $complementaryColor }}
-     ">
-            <a class="stretched-link "href=" {{ route('invoice.show', ['invoice' => $invoice]) }}">
-            </a>
-            <div class='cel col-1'>
+        <div class="row row-link table2 position-relative" data-href="{{ route('invoice.show', ['invoice' => $invoice]) }}"
+            style="color: {{ $principalColor }}; border-left-color: {{ $complementaryColor }}">
+            <div class="cel col-1">
                 {{ $invoice->identifier }}
             </div>
             <div class="cel col-3">
-                @if (isset($invoice->proposal->name))
-                    {{ $invoice->proposal->name }}
-                @else
-                    não possui
-                @endif
+                {{ $invoice->proposal->name ?? 'não possui' }}
             </div>
             <div class="cel col-2">
-                @if ($invoice->contact)
-                    {{ $invoice->contact->name }}
-                @else
-                    não possui
-                @endif
+                {{ $invoice->contact->name ?? 'não possui' }}
             </div>
             <div class="cel col-2">
-                @if (isset($invoice->proposal->company))
-                    {{ $invoice->proposal->company->name }}
-                @else
-                    não possui
-                @endif
+                {{ $invoice->proposal->company->name ?? 'não possui' }}
             </div>
-            @if ($invoice->status == 'aprovada' and $invoice->pay_day < date('Y-m-d'))
-                <div class="cel col-1" style="color: red">
-                    {{ date('d/m/Y', strtotime($invoice->pay_day)) }}
-                </div>
-            @else
-                <div class="cel col-1">
-                    {{ date('d/m/Y', strtotime($invoice->pay_day)) }}
-                </div>
-            @endif
-
-            @if ($invoice->totalPrice >= 0)
-                <div class="cel col-1 justify-content-end" style="text-align: right">
-                    {{ formatCurrencyReal($invoice->totalPrice) }}
-                </div>
-            @else
-                <div class="cel col-1 justify-content-end" style="color: red;text-align: right">
-                    {{ formatCurrencyReal($invoice->totalPrice) }}
-                </div>
-            @endif
-
-            @if ($invoice->totalPrice >= 0)
-                <div class="cel col-1 justify-content-end" style="text-align: right">
-                    {{ formatCurrencyReal($invoice->balance) }}
-                </div>
-            @else
-                <div class="cel col-1 justify-content-end" style="color: red;text-align: right">
-                    {{ formatCurrencyReal($invoice->balance) }}
-                </div>
-            @endif
-
-            <div class="cel col-1" style="color: red;text-align: right">
-                <a href=' {{ route('invoice.show', ['invoice' => $invoice]) }}'>
-                    {{ faiconInvoiceStatus($invoice->status) }}
-                </a>
+            <div class="cel col-1"
+                @if ($invoice->status == 'aprovada' and $invoice->pay_day < date('Y-m-d')) style="color: red" @endif>
+                {{ date('d/m/Y', strtotime($invoice->pay_day)) }}
+            </div>
+            <div class="cel col-1 justify-content-end"
+                style="text-align: right; @if ($invoice->totalPrice < 0) color: red; @endif">
+                {{ formatCurrencyReal($invoice->totalPrice) }}
+            </div>
+            <div class="cel col-1 justify-content-end"
+                style="text-align: right; @if ($invoice->totalPrice < 0) color: red; @endif">
+                {{ formatCurrencyReal($invoice->balance) }}
+            </div>
+            <div class="cel col-1">
+                {{ faiconInvoiceStatus($invoice->status) }}
             </div>
         </div>
     @endforeach

@@ -54,7 +54,7 @@
         <div class='col-10'>
             <x-table.header :background-color="$principalColor" class="mt-3 mb-3" :columns="[
                 ['label' => '#', 'class' => 'col-1'],
-                ['label' => 'FATURA', 'class' => 'col-4'],
+                ['label' => 'FATURA', 'class' => 'col-4', 'mobile' => 'title'],
                 ['label' => 'VENCIMENTO', 'class' => 'col-2'],
                 ['label' => 'VALOR', 'class' => 'col-2'],
                 ['label' => 'SALDO', 'class' => 'col-2'],

@@ -12,44 +12,21 @@
 @endsection
 
 @section('table')
-    <div class='row table-header mt-2 mb-4'>
-        <div class='col-4'>
-            NOME
-        </div>
-        <div class='col-1'>
-            MESES
-        </div>
-        <div class='col-1'>
-            DESPESAS
-        </div>
-        <div class='col-1'>
-            CRESCIMENTO DESPESAS
-        </div>
-        <div class='col-1'>
-            CUSTOS
-        </div>
-        <div class='col-1'>
-            IMPOSTOS
-        </div>
-        <div class='col-1'>
-            RECEITAS
-        </div>
-        <div class='col-1'>
-            CRESCIMENTO RECEITAS
-        </div>
-        <div class='col-1'>
-            LUCRO
-        </div>
-    </div>
+    <x-table.header :background-color="$principalColor" class="mt-2 mb-4" :columns="[
+        ['label' => 'NOME', 'class' => 'col-4'],
+        ['label' => 'MESES', 'class' => 'col-1'],
+        ['label' => 'DESPESAS', 'class' => 'col-1'],
+        ['label' => 'CRESCIMENTO DESPESAS', 'class' => 'col-1'],
+        ['label' => 'CUSTOS', 'class' => 'col-1'],
+        ['label' => 'IMPOSTOS', 'class' => 'col-1'],
+        ['label' => 'RECEITAS', 'class' => 'col-1'],
+        ['label' => 'CRESCIMENTO RECEITAS', 'class' => 'col-1'],
+        ['label' => 'LUCRO', 'class' => 'col-1'],
+    ]" />
 
     @foreach ($plannings as $planning)
-        <div class="row table2 position-relative"
-            style="
-     color: {{ $principalColor }};
-     border-left-color: {{ $complementaryColor }}
-     ">
-            <a class='stretched-link' href=" {{ route('planning.show', ['planning' => $planning]) }}">
-            </a>
+        <div class="row row-link table2 position-relative" data-href="{{ route('planning.show', ['planning' => $planning]) }}"
+            style="color: {{ $principalColor }}; border-left-color: {{ $complementaryColor }}">
             <div class='cel col-4 justify-content-start'>
                 {{ $planning->name }}
             </div>

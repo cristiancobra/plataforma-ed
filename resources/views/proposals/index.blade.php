@@ -31,93 +31,42 @@
 @endsection
 
 @section('table')
-    <div class='row  table-header mt-5 mb-2' style="background-color: {{ $principalColor }}">
-        <div class="col-4">
-            NOME
-        </div>
-        <div class="col-2">
-            CONTATO
-        </div>
-        <div class="col-2">
-            {{ $config['companyLabel'] }}
-        </div>
-        <div class="col-1">
-            VENCIMENTO
-        </div>
-        <div class="col-1">
-            TOTAL
-        </div>
-        <div class="col-1">
-            SALDO
-        </div>
-        <div class="col-1">
-            PAGAMENTO
-        </div>
-    </div>
+    <x-table.header :background-color="$principalColor" :columns="[
+        ['label' => 'NOME', 'class' => 'col-4'],
+        ['label' => 'CONTATO', 'class' => 'col-2'],
+        ['label' => $config['companyLabel'], 'class' => 'col-2'],
+        ['label' => 'VENCIMENTO', 'class' => 'col-1'],
+        ['label' => 'TOTAL', 'class' => 'col-1'],
+        ['label' => 'SALDO', 'class' => 'col-1'],
+        ['label' => 'PAGAMENTO', 'class' => 'col-1'],
+    ]" />
 
     @foreach ($proposals as $proposal)
-        <div class="row table2 position-relative"
-            style="
-     color: {{ $principalColor }};
-     border-left-color: {{ $complementaryColor }}
-     ">
-            <a class="stretched-link "href=" {{ route('proposal.show', ['proposal' => $proposal, 'type' => $type]) }}">
-            </a>
+        <div class="row row-link table2 position-relative"
+            data-href="{{ route('proposal.show', ['proposal' => $proposal, 'type' => $type]) }}"
+            style="color: {{ $principalColor }}; border-left-color: {{ $complementaryColor }}">
             <div class="cel col-4 justify-content-start">
-                @if ($proposal->name)
-                    {{ $proposal->name }}
-                @else
-                    Sem nome
-                @endif
+                {{ $proposal->name ?: 'Sem nome' }}
             </div>
             <div class="cel col-2">
-                @if ($proposal->contact)
-                    {{ $proposal->contact->name }}
-                @else
-                    não possui
-                @endif
+                {{ $proposal->contact->name ?? 'não possui' }}
             </div>
             <div class="cel col-2">
-                @if (isset($proposal->company))
-                    {{ $proposal->company->name }}
-                @else
-                    não possui
-                @endif
+                {{ $proposal->company->name ?? 'não possui' }}
             </div>
-            @if ($proposal->status == 'aprovada' and $proposal->pay_day < date('Y-m-d'))
-                <div class="cel col-1" style="color: red">
-                    {{ date('d/m/Y', strtotime($proposal->pay_day)) }}
-                </div>
-            @else
-                <div class="cel col-1">
-                    {{ date('d/m/Y', strtotime($proposal->pay_day)) }}
-                </div>
-            @endif
-
-            @if ($proposal->totalPrice > 0)
-                <div class="cel col-1 justify-content-end">
-                    {{ formatCurrencyReal($proposal->totalPrice) }}
-                </div>
-            @else
-                <div class="cel col-1 justify-content-end" style="color: red">
-                    {{ formatCurrencyReal($proposal->totalPrice) }}
-                </div>
-            @endif
-
-            @if ($proposal->paid > 0)
-                <div class="cel col-1 justify-content-end">
-                    {{ formatCurrencyReal($proposal->balance) }}
-                </div>
-            @else
-                <div class="cel col-1 justify-content-end" style="color: red">
-                    {{ formatCurrencyReal($proposal->balance) }}
-                </div>
-            @endif
-
+            <div class="cel col-1"
+                @if ($proposal->status == 'aprovada' and $proposal->pay_day < date('Y-m-d')) style="color: red" @endif>
+                {{ date('d/m/Y', strtotime($proposal->pay_day)) }}
+            </div>
+            <div class="cel col-1 justify-content-end" @if ($proposal->totalPrice <= 0) style="color: red" @endif>
+                {{ formatCurrencyReal($proposal->totalPrice) }}
+            </div>
+            <div class="cel col-1 justify-content-end" @if ($proposal->paid <= 0) style="color: red" @endif>
+                {{ formatCurrencyReal($proposal->balance) }}
+            </div>
             <div class="cel col-1">
                 {{ faiconInvoiceStatus($proposal->status) }}
             </div>
-
         </div>
     @endforeach
 
