@@ -217,7 +217,7 @@ e `develop`. Se os testes passarem, o push no branch dispara o deploy por SSH, q
 - `DEPLOY_ENV=teste` (push no `develop`): `/var/www/plataforma/plataforma-ed-teste`, banco
   `plataforma_teste`, código sempre igual ao `origin/develop` (reset --hard), migrations rodam sozinhas.
 - `DEPLOY_ENV=production` (push no `master`): backup do banco + uploads no servidor (`ci_*`, mantém os 10
-  últimos) → `git pull` → `composer install --no-dev` → caches → permissões → restart do `php8.5-fpm` →
+  últimos) → `git pull` → `composer install --no-dev` → caches → permissões → reload do `php8.5-fpm` (não derruba requisições) →
   checa `https://sciblock.xyz/login` = 200. Se houver migrations novas o deploy é cancelado antes do pull;
   para autorizar: `gh workflow run ci-cd.yml --ref master -f run_migrations=true`.
 
