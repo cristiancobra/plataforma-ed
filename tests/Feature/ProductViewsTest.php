@@ -41,7 +41,8 @@ class ProductViewsTest extends TestCase
             $this->get(route("product.show", ["product" => $product, "variation" => $variation]))->assertOk()->assertSee("fa-gifts", false)->assertSee("fa-trash", false);
             $html = $this->get(route("product.show", ["product" => $product, "variation" => $variation]))->getContent();
             $this->assertSame(1, substr_count($html, "fa-trash"), "lixeira deve aparecer uma vez (rodapé)");
-            $this->assertGreaterThan(strpos($html, "fa-gifts"), strpos($html, "fa-trash"));
+            // no rodapé do layouts/show a lixeira fica sempre à esquerda das demais ações
+            $this->assertLessThan(strpos($html, "fa-gifts"), strpos($html, "fa-trash"));
         }
     }
 }
