@@ -22,7 +22,10 @@ class RedirectDomain {
 
         $domain = $request->server('SERVER_NAME');
 
-        if ($domain == 'sciblock.xyz' OR $domain == '127.0.0.1') {
+        // domínio da própria plataforma (sciblock.xyz em produção, teste.sciblock.xyz no ambiente de teste)
+        $appDomain = parse_url(config('app.url'), PHP_URL_HOST);
+
+        if ($domain == 'sciblock.xyz' OR $domain == $appDomain OR $domain == '127.0.0.1') {
             return $next($request);
         }
 

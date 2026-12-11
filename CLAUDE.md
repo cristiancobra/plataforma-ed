@@ -198,6 +198,37 @@ de introduzir um padrão diferente.
   dois suporta `illuminate/support` 13.x). `$options` aceita `format`, `landscape` e `header`/`footer`
   (HTML, equivalentes ao antigo `header-html`/`footer-html` do wkhtmltopdf).
 
+## CI/CD (GitHub Actions)
+
+Fluxo de branches (ver `CONTRIBUTING.md`): **ninguém commita direto no `master` nem no `develop`**.
+
+```
+feature/<nome> --PR--> develop  --> deploy automático em https://teste.sciblock.xyz
+develop        --PR--> master   --> deploy automático em produção (https://sciblock.xyz)
+```
+
+Ao trabalhar numa tarefa, crie um branch `feature/...` (ou `fix/...`) a partir do `develop` atualizado e
+abra o PR para o `develop`. Nunca faça push no `master` ou no `develop`.
+
+`.github/workflows/ci-cd.yml` roda o PHPUnit (PHP 8.5, SQLite em memória) em todo push e PR para `master`
+e `develop`. Se os testes passarem, o push no branch dispara o deploy por SSH, que executa
+`scripts/deploy-server.sh` com `DEPLOY_ENV`:
+
+- `DEPLOY_ENV=teste` (push no `develop`): `/var/www/plataforma/plataforma-ed-teste`, banco
+  `plataforma_teste`, código sempre igual ao `origin/develop` (reset --hard), migrations rodam sozinhas.
+- `DEPLOY_ENV=production` (push no `master`): backup do banco + uploads no servidor (`ci_*`, mantém os 10
+  últimos) → `git pull` → `composer install --no-dev` → caches → permissões → restart do `php8.5-fpm` →
+  checa `https://sciblock.xyz/login` = 200. Se houver migrations novas o deploy é cancelado antes do pull;
+  para autorizar: `gh workflow run ci-cd.yml --ref master -f run_migrations=true`.
+
+Secrets usados: `DEPLOY_SSH_KEY`, `DEPLOY_KNOWN_HOSTS`, `DEPLOY_HOST`, `DEPLOY_USER`.
+
+O ambiente de teste é uma **cópia fiel da produção** (dados reais), criado uma vez com
+`scripts/setup-teste-server.sh` (rodado como root no servidor). Para recopiar banco + uploads da produção
+para o teste: `bash setup-teste-server.sh --refresh`. O `.env` do teste usa `APP_ENV=staging` e
+`MAIL_MAILER=log` (não envia e-mails a clientes). O middleware `RedirectDomain` libera o domínio do
+`APP_URL`, por isso o subdomínio de teste funciona sem estar na lista de domínios.
+
 ## Observações
 
 - `phpunit.xml` roda os testes contra um banco SQLite em memória (`DB_CONNECTION=sqlite`,
