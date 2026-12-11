@@ -101,8 +101,10 @@ echo "/// Permissões..."
 chown -R root:www-data storage/ bootstrap/cache/
 chmod -R 775 storage/ bootstrap/cache/
 
-echo "/// Reiniciando $PHP_FPM..."
-systemctl restart "$PHP_FPM"
+# reload (e não restart): troca os workers sem derrubar as requisições em andamento e limpa o OPcache.
+# O mesmo php-fpm atende produção e teste, então um restart no deploy do teste derrubava a produção.
+echo "/// Recarregando $PHP_FPM..."
+systemctl reload "$PHP_FPM"
 systemctl is-active --quiet "$PHP_FPM"
 
 echo "/// Conferindo $SITE_URL..."
