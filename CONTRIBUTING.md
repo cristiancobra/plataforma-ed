@@ -11,6 +11,9 @@
 **Ninguém commita direto no `master` nem no `develop`.** Tudo entra por Pull Request, e o PR só pode ser
 mergeado com os testes (GitHub Actions) passando.
 
+PRs de colaboradores precisam da aprovação do administrador do repositório (@cristiancobra) antes do merge.
+Se o PR receber novos commits depois de aprovado, a aprovação cai e é preciso aprovar de novo.
+
 ## Passo a passo de uma tarefa
 
 1. Atualize o `develop` e crie o seu branch a partir dele:

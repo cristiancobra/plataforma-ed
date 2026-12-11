@@ -201,6 +201,8 @@ de introduzir um padrão diferente.
 ## CI/CD (GitHub Actions)
 
 Fluxo de branches (ver `CONTRIBUTING.md`): **ninguém commita direto no `master` nem no `develop`**.
+Regras (rulesets do GitHub): PR + check "Testes (PHPUnit)" obrigatórios para todos; PRs de colaboradores
+precisam de 1 aprovação, que o admin (cristiancobra) pode dispensar só no merge dos próprios PRs.
 
 ```
 feature/<nome> --PR--> develop  --> deploy automático em https://teste.sciblock.xyz
